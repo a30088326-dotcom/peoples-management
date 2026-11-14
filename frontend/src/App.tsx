@@ -6,6 +6,7 @@ import InviteForm from './modules/onboarding/pages/InviteForm';
 import InviteLanding from './modules/onboarding/pages/InviteLanding';
 import Onboarding from './modules/onboarding/pages/Onboarding';
 import OnboardingHub from './modules/onboarding/pages/OnboardingHub';
+import OffboardingHub from './modules/offboarding/pages/OffboardingHub';
 import Verification from './modules/onboarding/pages/Verification';
 import ContractSign from './modules/onboarding/pages/ContractSign';
 import SupervisorDashboard from './modules/leave_management/pages/SupervisorDashboard';
@@ -27,7 +28,7 @@ import ChangePassword from './modules/auth/pages/ChangePassword';
 import { AssistantProvider, AssistantPage, FloatingAssistant, ExtensionToolbar } from './modules/assistant/Assistant';
 import BotStudio from './modules/assistant/BotStudio';
 
-const SUPER_ADMIN_ONLY_SCREENS: Screen[] = ['access-control', 'assistant-admin'];
+const SUPER_ADMIN_ONLY_SCREENS: Screen[] = ['access-control', 'assistant-admin', 'offboarding'];
 
 const PATH_MAP: Record<string, string> = {
   'assistant': '/assistant',
@@ -36,6 +37,7 @@ const PATH_MAP: Record<string, string> = {
   'invite': '/invite',
   'invite-landing': '/invite-landing',
   'onboarding': '/onboarding',
+  'offboarding': '/offboarding',
   'verification': '/verification',
   'contract': '/contract',
   'supervisor': '/supervisor',
@@ -135,7 +137,7 @@ function MainApp() {
     if (scr === 'payroll') return user.role === 'SUPER_ADMIN' || Boolean(user.permissions?.some((p: any) =>
       p.moduleId === 'payroll_management' && p.moduleAccess && p.canView && ['ALL', 'ORGANIZATION'].includes(p.dataScope)));
     if(user.role==='CANDIDATE')return scr==='onboarding'||scr==='contract';
-    if (scr === 'assistant-admin') return user.role === 'SUPER_ADMIN';
+    if (scr === 'assistant-admin' || scr === 'offboarding') return user.role === 'SUPER_ADMIN';
     if (scr === 'assistant') return ['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE'].includes(user.role);
     if (scr === 'reporting-hierarchy') return ['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE'].includes(user.role);
     // Staff share one hub; the API enforces own/team/company scope on every request.
@@ -263,6 +265,7 @@ function MainApp() {
       case 'reporting-hierarchy': return <ReportingHierarchyHub />;
       case 'eim': return <EIMManagementHub onNavigate={navigate} />;
       case 'invite': return <InviteForm onNavigate={navigate} onInviteSent={() => { }} />;
+      case 'offboarding': return <OffboardingHub />;
       case 'onboarding':
         return user?.role === 'CANDIDATE'
           ? <Onboarding onNavigate={navigate} />

@@ -8,6 +8,7 @@ export type Screen =
   | 'invite'
   | 'invite-landing'
   | 'onboarding'
+  | 'offboarding'
   | 'verification'
   | 'contract'
   | 'supervisor'

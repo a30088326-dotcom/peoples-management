@@ -382,6 +382,12 @@ export const tableDefinitions = {
       "type": "S"
     }
   },
+  "offboarding_exit_requests": {
+    "partitionKey": {
+      "name": "id",
+      "type": "S"
+    }
+  },
   "employee_information_resignation_details": {
     "partitionKey": {
       "name": "id",

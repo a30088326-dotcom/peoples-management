@@ -9,6 +9,7 @@ import filesRoutes from './modules/onboarding/files.routes';
 import authRoutes       from './modules/auth/auth.routes';
 import inviteRoutes     from './modules/onboarding/invites.routes';
 import onboardingRoutes from './modules/onboarding/onboarding.routes';
+import offboardingRoutes from './modules/offboarding/offboarding.routes';
 import documentRoutes   from './modules/onboarding/documents.routes';
 import contractRoutes   from './modules/onboarding/contracts.routes';
 import userRoutes       from './modules/auth/users.routes';
@@ -70,6 +71,7 @@ app.use('/api/users',      userRoutes);
 
 app.use('/api/invites',    inviteRoutes);
 app.use('/api/onboarding', onboardingRoutes);
+app.use('/api/offboarding', offboardingRoutes);
 app.use('/api/documents',  documentRoutes);
 app.use('/api/files', filesRoutes);
 app.use('/uploads', filesRoutes); // Legacy links still require the same authorization.

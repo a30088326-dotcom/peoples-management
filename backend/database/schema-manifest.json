@@ -98,6 +98,7 @@
     "leave_rule_scripts",
     "leave_types",
     "leave_years",
+    "offboarding_exit_requests",
     "onboarding_profiles",
     "payroll_records",
     "performance_360_feedback",
@@ -168,6 +169,20 @@
       "columnName": "cycle_id",
       "constraintName": "hr_pm_review_cycle",
       "referencedTable": "hr_performance_cycles",
+      "referencedColumn": "id"
+    },
+    {
+      "tableName": "offboarding_exit_requests",
+      "columnName": "employeeId",
+      "constraintName": "offboarding_employee_fk",
+      "referencedTable": "employee_information_employees",
+      "referencedColumn": "id"
+    },
+    {
+      "tableName": "offboarding_exit_requests",
+      "columnName": "requestedBy",
+      "constraintName": "offboarding_requester_fk",
+      "referencedTable": "users",
       "referencedColumn": "id"
     },
     {

@@ -85,7 +85,8 @@ const NAV_STRUCTURE = [
     group: 'Onboarding',
     items: [
       { id: 'onboarding', label: 'Onboarding', icon: <User size={18} />, roles: ['ADMIN'], moduleId: 'onboarding' },
-      { id: 'verification', label: 'Doc Verification', icon: <ShieldCheck size={18} />, roles: ['ADMIN'], moduleId: 'document_verification' }
+      { id: 'verification', label: 'Doc Verification', icon: <ShieldCheck size={18} />, roles: ['ADMIN'], moduleId: 'document_verification' },
+      { id: 'offboarding', label: 'Offboarding', icon: <LogOut size={18} />, roles: ['SUPER_ADMIN'] }
     ]
   },
   {
@@ -106,7 +107,7 @@ const NAV_STRUCTURE = [
 // These hubs provide their own fixed header/navigation and scrollable content.
 const FIXED_WORKSPACES: Screen[] = ['attendance', 'eim', 'self_service', 'leave-management',
   'performance', 'reporting-hierarchy', 'employee-information', 'dashboard',
-  'team-attendance', 'executive-request-center', 'verification'];
+  'team-attendance', 'executive-request-center', 'verification', 'offboarding'];
 
 export default function UnifiedLayout({ currentScreen, onNavigate, children }: UnifiedLayoutProps) {
   const { user, logout } = useAuth();
@@ -186,7 +187,7 @@ export default function UnifiedLayout({ currentScreen, onNavigate, children }: U
     if (item.id === 'payroll') return user.role === 'SUPER_ADMIN' || Boolean(user.permissions?.some(permission =>
       permission.moduleId === 'payroll_management' && permission.moduleAccess && permission.canView &&
       ['ALL', 'ORGANIZATION'].includes(permission.dataScope)));
-    if (item.id === 'assistant-admin') return user.role === 'SUPER_ADMIN';
+    if (item.id === 'assistant-admin' || item.id === 'offboarding') return user.role === 'SUPER_ADMIN';
     if (item.id === 'reporting-hierarchy') return ['ADMIN', 'EMPLOYEE', 'SUPER_ADMIN'].includes(user.role);
 
     // Self-service individual performance items are not applicable to Super Admin or CEO / Executive
