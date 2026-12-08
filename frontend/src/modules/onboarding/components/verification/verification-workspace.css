@@ -22,6 +22,13 @@
 .verification-preview-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 8px; padding: 10px 16px; padding-right: 80px; border-top: 1px solid #e2e8f0; }
 .verification-preview-actions button { white-space: normal; }
 .verification-preview-actions .app-action-small { flex: 0 0 auto; }
+.verification-workspace .verification-preview-actions > button.btn-danger,
+.verification-workspace .verification-preview-actions > button.btn-primary,
+.verification-workspace .verification-document-list .verification-panel-header .btn-primary {
+  flex: 0 1 auto;
+  width: auto !important;
+  padding: 6px 12px !important;
+}
 .verification-contract-link { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border: 1px solid #a7f3d0; background: #ecfdf5; border-radius: 8px; font-size: 12px; }
 .verification-contract-link button { flex-shrink: 0; }
 @media (max-width: 767px) {
