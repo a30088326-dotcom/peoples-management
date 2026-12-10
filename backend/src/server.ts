@@ -99,7 +99,7 @@ app.use(errorHandler);
 const server = createServer(app);
 configureHttpServer(server);
 installGracefulShutdown(server);
-server.listen(PORT, () => {
+const onListening = () => {
   console.log('');
   console.log('  ╔═══════════════════════════════════════╗');
   console.log('  ║     Peoples HR API Server (Core)      ║');
@@ -110,6 +110,11 @@ server.listen(PORT, () => {
   console.log(`  🗄️  Database:           ${process.env.DATABASE_PROVIDER === 'dynamodb' ? 'DynamoDB' : 'Local MySQL'}`);
   console.log(`  🌍 Frontend CORS:      ${process.env.FRONTEND_URL ?? 'http://localhost:5174'}`);
   console.log('');
-});
+};
+if (process.env.HR_BIND_LOOPBACK === '1') {
+  server.listen(PORT, '127.0.0.1', onListening);
+} else {
+  server.listen(PORT, onListening);
+}
 
 export default app;
