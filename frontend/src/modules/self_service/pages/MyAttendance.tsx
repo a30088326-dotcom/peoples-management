@@ -153,7 +153,7 @@ export default function MyAttendance() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">My Attendance</h2>
+          <h2 className="text-lg font-bold text-slate-800">My Attendance</h2>
           <p className="text-slate-500 mt-1">Record your daily attendance punches here.</p>
         </div>
         <div className="mt-4 md:mt-0 text-right">
@@ -430,27 +430,27 @@ export default function MyAttendance() {
                   <span><i className="inline-block w-2.5 h-2.5 rounded bg-[var(--action-color)] mr-1" />Selected</span>
                 </div>
               </div>}
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-[13px] font-semibold text-slate-700">
                 {editingAttendance ? 'Attendance Date' : 'Missed Date'}
                 <input required type="date" value={manualDate} max={todayKey} readOnly={Boolean(editingAttendance)} onChange={e => setManualDate(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" />
               </label>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-[13px] font-semibold text-slate-700">
                   In Time
                   <input required type="time" value={manualInTime} onInput={e => setManualInTime(e.currentTarget.value)} onChange={e => setManualInTime(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
                 </label>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-[13px] font-semibold text-slate-700">
                   Out Time
                   <input required type="time" value={manualOutTime} onInput={e => setManualOutTime(e.currentTarget.value)} onChange={e => setManualOutTime(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
                 </label>
               </div>
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-[13px] font-semibold text-slate-700">
                 Reason
                 <input required type="text" placeholder="e.g. Forgot to clock in" value={manualReason} onChange={e => setManualReason(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
               </label>
             </div>
             <div className="mt-6 flex justify-end gap-3">
-              <button type="button" onClick={() => setShowManualForm(false)} className="app-action rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+              <button type="button" onClick={() => setShowManualForm(false)} className="app-action btn-secondary rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
               <button type="submit" disabled={manualSaving} className="app-action rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
                 {manualSaving ? 'Submitting...' : editingAttendance ? 'Request Correction' : 'Submit Attendance Request'}
               </button>

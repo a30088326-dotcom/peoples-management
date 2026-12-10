@@ -118,7 +118,7 @@ export default function CompanyHierarchyTab({ onRefreshTrigger = 0 }: Props) {
       
       {/* Toolbar */}
       <div className="absolute top-4 left-4 z-20 flex flex-col gap-3">
-        <div className="bg-white p-2 rounded-xl shadow-md border border-slate-200 flex items-center gap-2">
+        <div className="bg-white p-2 rounded-xl shadow-sm border border-slate-200 flex items-center gap-2">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
             <input 
@@ -162,7 +162,7 @@ export default function CompanyHierarchyTab({ onRefreshTrigger = 0 }: Props) {
             <>
               {/* Zoom Controls */}
               <div className="absolute bottom-4 left-4 z-20 flex gap-2">
-                <div className="flex flex-col bg-white rounded-lg shadow-md border border-slate-200 overflow-hidden">
+                <div className="flex flex-col bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
                   <button onClick={() => zoomIn()} className="app-action p-2 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 border-b border-slate-100 app-action-icon" title="Zoom In"><ZoomIn size={18}/></button>
                   <button onClick={() => zoomOut()} className="app-action p-2 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 border-b border-slate-100 app-action-icon" title="Zoom Out"><ZoomOut size={18}/></button>
                   <button onClick={() => resetTransform()} className="app-action p-2 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 app-action-icon" title="Fit to Screen"><Maximize size={18}/></button>

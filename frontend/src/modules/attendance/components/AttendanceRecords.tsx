@@ -188,7 +188,7 @@ export default function AttendanceRecords() {
     <div className="p-8 space-y-6 min-h-[600px] bg-slate-50 rounded-2xl">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <FileClock className="text-indigo-600" /> Attendance Records
           </h2>
           <p className="text-sm text-slate-500 mt-1">View and manage daily attendance logs</p>
@@ -258,7 +258,7 @@ export default function AttendanceRecords() {
         </div>
       </div>
 
-      {error && <p role="alert" className="text-red-600">{error} <button className="app-action underline" onClick={()=>setRetry(value=>value+1)}>Retry</button></p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error} <button className="app-action underline" onClick={()=>setRetry(value=>value+1)}>Retry</button></p>}
       {!error && searchTerm.trim() && searchedEmployeeRecords.length > 0 && (
         <div className="bg-white border border-indigo-100 rounded-xl p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">

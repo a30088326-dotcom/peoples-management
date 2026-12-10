@@ -108,7 +108,7 @@ export default function Dashboard({onNavigate}:{onNavigate?:(screen:Screen)=>voi
       </div>
 
       <WorkspaceScrollArea label="Dashboard content"><div className="space-y-8">
-      {error && <p role="alert" className="text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <OrganizationOverview refreshKey={refreshKey} />
 
       {/* ─── METRICS CARDS ────────────────────────────────────────────────────── */}
@@ -120,7 +120,7 @@ export default function Dashboard({onNavigate}:{onNavigate?:(screen:Screen)=>voi
       />
 
       {/* ─── DATA TABLE SECTION ───────────────────────────────────────────────── */}
-      <div className="bg-white/80 backdrop-blur-md border border-white shadow-xl shadow-slate-200/50 rounded-[2rem] overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-md border border-white shadow-sm shadow-slate-200/50 rounded-2xl overflow-hidden">
         <div className="flex flex-wrap gap-3 items-center justify-between px-6 pt-2">
           <DashboardTabs activeTab={activeTab} onTabChange={setActiveTab} counts={counts} />
           
@@ -135,7 +135,7 @@ export default function Dashboard({onNavigate}:{onNavigate?:(screen:Screen)=>voi
                 className="pl-9 pr-4 py-2 w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all placeholder:font-medium placeholder:text-slate-400"
               />
             </div>
-            <select aria-label="Filter department" value={department} onChange={e=>setDepartment(e.target.value)} className="p-2 border border-slate-200 rounded-xl text-sm"><option value="">All departments</option>{[...uniqueTeams].sort().map(d=><option key={d}>{d}</option>)}</select>
+            <select aria-label="Filter department" value={department} onChange={e=>setDepartment(e.target.value)} className="w-full sm:w-auto p-2 border border-slate-200 rounded-xl text-sm"><option value="">All departments</option>{[...uniqueTeams].sort().map(d=><option key={d}>{d}</option>)}</select>
           </div>
         </div>
 

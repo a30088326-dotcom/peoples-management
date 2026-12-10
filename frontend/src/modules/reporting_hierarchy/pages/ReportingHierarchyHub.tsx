@@ -277,7 +277,7 @@ export default function ReportingHierarchyHub() {
             <p className="text-slate-500 mt-1">{isAdmin ? 'Manage reporting lines and company structure' : 'Explore the company reporting structure'}</p>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             
             {isAdmin && <button
               onClick={() => setIsUnassignedPanelOpen(prev => !prev)}
@@ -316,7 +316,7 @@ export default function ReportingHierarchyHub() {
 
         {/* Toolbar: Search & Filters */}
           <div className={`flex flex-wrap items-center gap-4 mt-4 ${activeTab === 'chart' ? '' : 'invisible'}`} aria-hidden={activeTab !== 'chart'}>
-            <div className="relative flex-1 max-w-md">
+            <div className="relative w-full sm:w-auto sm:flex-1 sm:max-w-md">
               <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
               <input 
                 type="text" 
@@ -346,10 +346,10 @@ export default function ReportingHierarchyHub() {
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex w-full sm:w-auto items-center gap-2">
               <Filter size={16} className="text-slate-400" />
               <select 
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 focus:outline-none focus:border-indigo-500"
+                className="min-w-0 flex-1 sm:flex-none px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 focus:outline-none focus:border-indigo-500"
                 value={filters.department}
                 onChange={e => setFilters(f => ({ ...f, department: e.target.value }))}
               >
@@ -641,7 +641,7 @@ export default function ReportingHierarchyHub() {
 
       {/* ─── Confirm Remove Manager Dialog ─── */}
       {confirmRemoveId && (
-        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/40 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full mx-4">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600">
@@ -656,11 +656,11 @@ export default function ReportingHierarchyHub() {
             <div className="flex gap-3">
               <button
                 onClick={() => setConfirmRemoveId(null)}
-                className="app-action flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors text-sm"
+                className="app-action btn-secondary flex-1 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors text-sm"
               >Cancel</button>
               <button
                 onClick={confirmRemoveManager}
-                className="app-action flex-1 px-4 py-2 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-colors text-sm"
+                className="app-action btn-danger flex-1 px-4 py-2 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-colors text-sm"
               >Remove</button>
             </div>
           </div>
@@ -699,7 +699,7 @@ export default function ReportingHierarchyHub() {
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={handleCancelEditMode}
-                className="app-action flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition-colors text-sm"
+                className="app-action btn-secondary flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition-colors text-sm"
               >
                 <Undo2 size={16} />
                 Discard

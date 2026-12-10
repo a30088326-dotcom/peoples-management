@@ -341,11 +341,11 @@ export default function RosterGroupModal({ group, onClose }: Props) {
             </div>
             <p role="status" aria-live="polite" className="mt-2 min-h-4 text-xs text-indigo-700">{assignmentNotice}</p>
           </section>
-          {error && <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg p-3">{error}</p>}
+          {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         </form>
 
         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-3">
-          <button type="button" onClick={() => onClose(false)} className="app-action px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 rounded-lg">Cancel</button>
+          <button type="button" onClick={() => onClose(false)} className="app-action btn-secondary px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 rounded-lg">Cancel</button>
           <button type="submit" form="roster-form" disabled={loading || shiftOptions.length === 0}
             className="app-action px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2">
             {loading && <Loader2 size={16} className="animate-spin" />}

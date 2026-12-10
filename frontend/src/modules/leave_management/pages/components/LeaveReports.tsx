@@ -125,7 +125,7 @@ export default function LeaveReports() {
       </div>
 
       {searchTerm.trim() === '' && !showAll ? (
-          <div className="bg-white rounded-3xl p-12 shadow-xl shadow-slate-200/40 border border-slate-100 text-center flex flex-col items-center justify-center min-h-[400px]">
+          <div className="bg-white rounded-2xl p-12 shadow-sm shadow-slate-200/40 border border-slate-100 text-center flex flex-col items-center justify-center min-h-[400px]">
             <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-slate-300 mb-6">
               <Search size={32} />
             </div>
@@ -133,7 +133,7 @@ export default function LeaveReports() {
             <p className="text-slate-500 max-w-sm">Enter an employee name or ID in the search bar above to view their leave entitlements.</p>
           </div>
         ) : (
-          <div className="bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/40 border border-slate-100">
+          <div className="bg-white rounded-2xl p-6 shadow-sm shadow-slate-200/40 border border-slate-100">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -185,11 +185,11 @@ export default function LeaveReports() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
             >
               <div className="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-slate-100 p-6 flex justify-between items-center z-10">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">Leave Calculation Logic</h2>
+                  <h2 className="text-lg font-bold text-slate-800">Leave Calculation Logic</h2>
                   <p className="text-sm text-slate-400">System rules for automated entitlement generation</p>
                 </div>
                 <button onClick={() => setShowLogicHelp(false)} className="app-action p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors app-action-icon">

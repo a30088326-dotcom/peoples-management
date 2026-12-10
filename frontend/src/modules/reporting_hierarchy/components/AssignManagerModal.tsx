@@ -95,16 +95,16 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
   ).slice(0, 5);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
       >
         <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div>
-            <h2 className="text-xl font-black text-slate-800">Assign Reporting Manager</h2>
+            <h2 className="text-lg font-bold text-slate-800">Assign Reporting Manager</h2>
             <p className="text-sm text-slate-500 font-medium mt-1">Update organizational reporting lines</p>
           </div>
           <button onClick={onClose} className="app-action p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors app-action-icon">
@@ -124,7 +124,7 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
             
             {/* Step 1: Employee */}
             <div className="space-y-4">
-              <label className="block text-sm font-bold text-slate-700">1. Select Employee</label>
+              <label className="block text-[13px] font-semibold text-slate-700">1. Select Employee</label>
               {!initialEmployeeId && !selectedEmployeeId && (
                 <div className="relative">
                   <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -181,7 +181,7 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
 
             {/* Step 2: Manager */}
             <div className="space-y-4">
-              <label className="block text-sm font-bold text-slate-700">2. Assign New Manager</label>
+              <label className="block text-[13px] font-semibold text-slate-700">2. Assign New Manager</label>
               
               <div className="flex items-center gap-4 mb-4">
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -265,7 +265,7 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
             {/* Step 3: Details */}
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-slate-700">Effective From *</label>
+                <label className="block text-[13px] font-semibold text-slate-700">Effective From *</label>
                 <div className="relative">
                   <Calendar size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input 
@@ -278,7 +278,7 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-slate-700">Reason for Change</label>
+                <label className="block text-[13px] font-semibold text-slate-700">Reason for Change</label>
                 <input 
                   type="text" 
                   placeholder="e.g., Promotion, Team Restructure..."
@@ -296,7 +296,7 @@ export default function AssignManagerModal({ onClose, onSuccess, initialEmployee
           <button 
             type="button" 
             onClick={onClose}
-            className="app-action px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-700 hover:bg-slate-200/50 rounded-xl transition-colors"
+            className="app-action btn-secondary px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-700 hover:bg-slate-200/50 rounded-xl transition-colors"
           >
             Cancel
           </button>

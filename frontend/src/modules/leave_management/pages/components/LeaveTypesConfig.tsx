@@ -158,14 +158,14 @@ export default function LeaveTypesConfig() {
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-bold text-slate-800">{editingId ? 'Edit Leave Type' : 'Create Leave Type'}</h3>
           {editingId && (
-            <button onClick={handleCancelEdit} className="app-action text-sm font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1">
+            <button onClick={handleCancelEdit} className="app-action btn-secondary text-sm font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1">
               <X size={14} /> Cancel
             </button>
           )}
         </div>
         
         <form onSubmit={handleSave} className="space-y-5">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="input-label">Leave Type Name</label>
               <input type="text" name="name" value={formData.name} onChange={handleChange} className="input-field" placeholder="e.g. Annual Leave" required />
@@ -176,7 +176,7 @@ export default function LeaveTypesConfig() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div>
               <label className="input-label">Category</label>
               <select name="category" value={formData.category} onChange={handleChange} className="input-field">
@@ -207,7 +207,7 @@ export default function LeaveTypesConfig() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
             <label className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:border-blue-300">
               <input type="checkbox" name="allowFullDay" checked={formData.allowFullDay} onChange={handleChange} className="w-4 h-4 rounded text-blue-600" />
               <span className="text-sm font-bold text-slate-700">Allow Full Day</span>

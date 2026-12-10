@@ -182,7 +182,7 @@ export default function MyLeave({ employee, loading: empLoading }: { employee?: 
       {/* Header & Apply Action */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">My Leave</h2>
+          <h2 className="text-lg font-bold text-slate-800">My Leave</h2>
           <p className="text-slate-500 text-sm mt-1">Manage your leave entitlements, applications, and history.</p>
         </div>
         <button onClick={() => {setRequestError('');setShowRequestModal(true);}} className="btn-primary gap-2 whitespace-nowrap">
@@ -304,11 +304,11 @@ export default function MyLeave({ employee, loading: empLoading }: { employee?: 
                       </td>
                       <td className="p-4">
                         <div className="flex gap-2 justify-end">
-                          <button onClick={() => setViewingRequest(req)} className="app-action text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100">
+                          <button onClick={() => setViewingRequest(req)} className="app-action btn-secondary app-action-small text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100">
                             View
                           </button>
                           {(req.status?.startsWith('PENDING') || req.status === 'APPROVED') && (
-                            <button disabled={cancellingId === req.id} onClick={() => { setActionError(''); setCancelTarget(req); }} className="app-action text-sm font-bold text-rose-600 hover:text-rose-800 transition-colors bg-rose-50 px-3 py-1.5 rounded-lg hover:bg-rose-100">
+                            <button disabled={cancellingId === req.id} onClick={() => { setActionError(''); setCancelTarget(req); }} className="app-action btn-secondary app-action-small text-sm font-bold text-rose-600 hover:text-rose-800 transition-colors bg-rose-50 px-3 py-1.5 rounded-lg hover:bg-rose-100">
                               {cancellingId === req.id ? 'Cancelling…' : 'Cancel'}
                             </button>
                           )}
@@ -327,13 +327,13 @@ export default function MyLeave({ employee, loading: empLoading }: { employee?: 
       <RequestDetailsModal request={viewingRequest} onClose={() => setViewingRequest(null)} />
       {cancelTarget && <div role="dialog" aria-modal="true" aria-label="Cancel leave request" className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
         <div className="bg-white rounded-2xl shadow-xl p-6 max-w-md space-y-4">
-          <h2 className="text-xl font-bold">Cancel leave request?</h2>
+          <h2 className="text-lg font-bold">Cancel leave request?</h2>
           <p>{cancelTarget.type} · {formatDate(cancelTarget.from)} · {Number(cancelTarget.days)} day(s)</p>
           <p className="text-slate-600">The request history will be retained and the reserved or used leave will be returned to your balance.</p>
-          {actionError && <p role="alert" className="text-red-700">{actionError}</p>}
+          {actionError && <p role="alert" className="text-sm text-red-700">{actionError}</p>}
           <div className="flex justify-end gap-3">
             <button disabled={!!cancellingId} onClick={() => setCancelTarget(null)} className="btn-secondary">Keep request</button>
-            <button disabled={!!cancellingId} onClick={() => cancelRequest(cancelTarget)} className="btn-primary">{cancellingId ? 'Cancelling…' : 'Confirm cancellation'}</button>
+            <button disabled={!!cancellingId} onClick={() => cancelRequest(cancelTarget)} className="btn-danger">{cancellingId ? 'Cancelling…' : 'Confirm cancellation'}</button>
           </div>
         </div>
       </div>}

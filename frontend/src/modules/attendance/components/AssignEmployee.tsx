@@ -157,7 +157,7 @@ export default function AssignEmployee() {
   return (
     <div className="p-8 space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-800"><UserPlus className="text-indigo-600" /> Assign Employee</h2>
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800"><UserPlus className="text-indigo-600" /> Assign Employee</h2>
         <p className="mt-1 text-sm text-slate-500">Assign a roster to a whole department or to one employee.</p>
       </div>
 

@@ -266,9 +266,9 @@ export default function UnifiedLayout({ currentScreen, onNavigate, children }: U
             </div>
             <AnimatePresence>
               {isSidebarOpen && (
-                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} className="flex flex-col whitespace-nowrap">
-                  <span className="font-black text-slate-800 text-lg leading-none">Peoples Management</span>
-                  <span className="text-[10px] font-bold text-black uppercase tracking-widest">HR Platform</span>
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} className="flex min-w-0 flex-col gap-1 whitespace-nowrap">
+                  <span className="font-extrabold text-slate-800 text-lg leading-6 tracking-tight">Peoples Management</span>
+                  <span className="text-[10px] font-semibold text-slate-500 uppercase leading-3 tracking-[0.14em]">HR Platform</span>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -58,7 +58,7 @@ export default function SupervisorDashboard({ onNavigate }: SupervisorDashboardP
     return (
       <div className="ambient-bg min-h-screen flex items-center justify-center">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center">
-          <Loader2 size={36} className="animate-spin mx-auto mb-3" style={{ color: '#2563eb' }} />
+          <Loader2 size={36} className="animate-spin mx-auto mb-3" style={{ color: 'var(--brand-600)' }} />
           <p className="text-sm text-slate-400 font-medium">Loading team dashboard...</p>
         </motion.div>
       </div>
@@ -98,7 +98,7 @@ export default function SupervisorDashboard({ onNavigate }: SupervisorDashboardP
               <Activity size={22} color="white" />
             </motion.div>
             <div>
-              <h1 className="text-2xl font-black" style={{ color: '#0f172a', letterSpacing: '-0.03em' }}>
+              <h1 className="text-2xl font-black">
                 Supervisor Dashboard
               </h1>
               <p className="text-sm text-slate-400">

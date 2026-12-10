@@ -60,7 +60,7 @@ export default function AttendanceDashboard() {
   return (
     <div className="space-y-6 rounded-2xl bg-slate-50 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Today's Overview</h2>
+        <h2 className="text-lg font-bold text-slate-800">Today's Overview</h2>
         <p className="text-sm text-slate-500">Live attendance statistics for today</p>
       </div>
 

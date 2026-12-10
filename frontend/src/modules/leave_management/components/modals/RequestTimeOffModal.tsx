@@ -131,7 +131,7 @@ export default function RequestTimeOffModal({
             role="dialog" aria-modal="true" aria-label="Request Time Off" className="leave-request-panel relative w-full max-w-2xl bg-white shadow-2xl h-full flex flex-col"
           >
             <div className="p-4 sm:p-8 border-b border-slate-100 flex items-center justify-between shrink-0">
-              <h2 className="text-2xl font-black text-slate-800 tracking-tight">Request Time Off</h2>
+              <h2 className="text-lg font-bold text-slate-800 tracking-tight">Request Time Off</h2>
               <button 
                 onClick={handleClose}
                 aria-label="Close leave request"
@@ -146,7 +146,7 @@ export default function RequestTimeOffModal({
               <div className="min-w-0 flex-1 p-4 sm:p-8 space-y-6 order-2 sm:order-1">
                 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Leave Type</label>
+                  <label className="text-[13px] font-semibold text-slate-700">Leave Type</label>
                   <select 
                     value={selectedLeaveType}
                     onChange={(e) => setSelectedLeaveType(e.target.value)}
@@ -161,7 +161,7 @@ export default function RequestTimeOffModal({
                   </select>
                 </div>
 
-                {Boolean(selectedType?.allowHalfDays)&&selectedDates.length===1&&<label className="block space-y-2 text-sm font-semibold text-slate-600">Leave duration
+                {Boolean(selectedType?.allowHalfDays)&&selectedDates.length===1&&<label className="block space-y-2 text-[13px] font-semibold text-slate-700">Leave duration
                   <select aria-label="Leave duration" value={halfDay} onChange={event=>setOptions(value=>({...value,halfDayType:event.target.value as LeaveRequestOptions['halfDayType']}))} className="input-field">
                     <option value="NONE">Full day</option><option value="FIRST_HALF">First half day</option><option value="SECOND_HALF">Second half day</option>
                   </select>
@@ -236,7 +236,7 @@ export default function RequestTimeOffModal({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Reason</label>
+                  <label className="text-[13px] font-semibold text-slate-700">Reason</label>
                   <textarea 
                     rows={4} 
                     value={reason}
@@ -246,11 +246,11 @@ export default function RequestTimeOffModal({
                   />
                 </div>
 
-                {Boolean(selectedType?.requireCoveringEmp)&&<label className="block space-y-2 text-sm font-semibold text-slate-600">Covering employee
+                {Boolean(selectedType?.requireCoveringEmp)&&<label className="block space-y-2 text-[13px] font-semibold text-slate-700">Covering employee
                   <select aria-label="Covering employee" value={options.coveringEmployeeId||''} onChange={event=>setOptions(value=>({...value,coveringEmployeeId:event.target.value}))} className="input-field"><option value="">Select a covering employee…</option>{covering.map(person=><option key={person.id} value={person.id}>{person.name}{person.employeeNo?' · '+person.employeeNo:''}</option>)}</select>
                 </label>}
                 {(Boolean(selectedType?.requireAttachment)||certificateRequired)&&<div className="space-y-3">
-                  <label className="block space-y-2 text-sm font-semibold text-slate-600">{certificateRequired?'Medical certificate':'Supporting document'}
+                  <label className="block space-y-2 text-[13px] font-semibold text-slate-700">{certificateRequired?'Medical certificate':'Supporting document'}
                     <input aria-label={certificateRequired?'Medical certificate':'Supporting document'} type="file" accept=".pdf,.png,.jpg,.jpeg" disabled={uploading||isSubmitting} onChange={event=>void uploadSupporting(event.target.files?.[0])} className="block w-full text-sm"/>
                   </label>
                   {uploading&&<p role="status" className="text-sm text-blue-600">Uploading document…</p>}{fileName&&<p className="text-sm text-green-700">Attached: {fileName}</p>}

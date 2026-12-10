@@ -141,7 +141,7 @@ export default function OffboardingHub() {
           </dl>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">Employee exits</h2>
+            <h2 className="text-lg font-bold text-slate-900">Employee exits</h2>
 
             <details className="mt-3">
               <summary className="btn-primary inline-flex w-fit cursor-pointer list-none">
@@ -192,7 +192,7 @@ export default function OffboardingHub() {
                   )}
                 </div>
 
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-[13px] font-semibold text-slate-700">
                   Last Working Day
                   <input
                     type="date"

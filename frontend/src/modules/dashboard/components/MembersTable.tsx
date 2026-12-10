@@ -133,13 +133,13 @@ export default function MembersTable({ activeTab, activeMembers, invites, search
             <div className="py-1">
               <button 
                 onClick={() => { setEditingMember(member); setMenuOpenId(null); }}
-                className="app-action w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2"
+                className="app-action app-menu-item w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2"
               >
                 <Edit2 size={14} className="text-blue-500" /> Edit Employee
               </button>
               <button 
                 onClick={() => { setDeletingMember(member); setIsDeletingInvite(false); setMenuOpenId(null); }}
-                className="app-action w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                className="app-action app-menu-item app-menu-item-danger w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
               >
                 <Trash2 size={14} /> Delete Employee
               </button>
@@ -200,14 +200,14 @@ export default function MembersTable({ activeTab, activeMembers, invites, search
               <button
                 disabled={resendingId === invite.id}
                 onClick={() => resendInvite(invite)}
-                className="app-action w-full text-left px-4 py-2 text-sm text-blue-600 hover:bg-blue-50 flex items-center gap-2 disabled:opacity-60"
+                className="app-action app-menu-item w-full text-left px-4 py-2 text-sm text-blue-600 hover:bg-blue-50 flex items-center gap-2 disabled:opacity-60"
               >
                 {resendingId === invite.id ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                 Resend Invite
               </button>
               <button 
                 onClick={() => { setDeletingMember(invite); setIsDeletingInvite(true); setMenuOpenId(null); }}
-                className="app-action w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                className="app-action app-menu-item app-menu-item-danger w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
               >
                 <Trash2 size={14} /> Delete Invite
               </button>

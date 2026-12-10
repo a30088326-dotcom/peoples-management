@@ -102,7 +102,7 @@ export default function SSHRHub({ onNavigate }: { onNavigate?: (screen: Screen) 
           {['dashboard', 'profile', 'requests', 'leave', 'attendance', 'shift', 'manager'].indexOf(activeTab) === -1 && (
             <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex items-center justify-center min-h-[400px]">
               <div className="text-center">
-                <h2 className="text-xl font-bold text-slate-800 mb-2">{tabs.find(t => t.id === activeTab)?.label}</h2>
+                <h2 className="text-lg font-bold text-slate-800 mb-2">{tabs.find(t => t.id === activeTab)?.label}</h2>
                 <p className="text-slate-500">This module is under construction for a future phase.</p>
               </div>
             </div>

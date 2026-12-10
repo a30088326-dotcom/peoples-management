@@ -208,7 +208,7 @@ export default function ExecutiveRequestCenter() {
                         <button
                           type="button"
                           onClick={() => setViewingRequest(req)}
-                          className="app-action app-action-small min-w-24 whitespace-nowrap"
+                          className="app-action btn-secondary app-action-small min-w-24 whitespace-nowrap"
                         >
                           View Details
                         </button>

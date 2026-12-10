@@ -57,7 +57,7 @@ export default function OnboardingHub({ onNavigate }: { onNavigate: (screen: Scr
         </button>
       </div>
     </header>
-    {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+    {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{[
       ['Pending invitations', invites.filter(invite => invite.status === 'PENDING').length],
       ['Awaiting activation', people.filter(person => person.role === 'CANDIDATE').length],

@@ -48,7 +48,7 @@ export default function MetricsCards({ totalMembers, pendingInvites, onboarded, 
       {metrics.map((metric) => (
         <div
           key={metric.id}
-          className="dashboard-metric-card relative overflow-hidden rounded-xl border border-white bg-white/80 p-3 shadow-md shadow-slate-200/50"
+          className="dashboard-metric-card relative overflow-hidden rounded-xl border border-white bg-white/80 p-3 shadow-sm shadow-slate-200/50"
         >
           <div className="mb-2 flex items-center justify-between gap-2">
             <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${metric.bg}`}>

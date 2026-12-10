@@ -3,7 +3,7 @@ import { ProtectedImage } from '../../../../components/ProtectedFile';
 
 export default function EmployeeSummaryCard({ displayData }: { displayData: any }) {
   return (
-    <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+    <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
       <div className="absolute top-0 left-0 w-2 h-full bg-blue-600"></div>
       <div className="flex flex-col md:flex-row gap-8 items-start">
         {/* Avatar */}
@@ -18,7 +18,7 @@ export default function EmployeeSummaryCard({ displayData }: { displayData: any 
         {/* Details */}
         <div className="flex-1 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="col-span-full mb-2">
-            <h1 className="text-3xl font-black text-slate-800">{displayData.fullName}</h1>
+            <h1 className="profile-name text-3xl font-black text-slate-800">{displayData.fullName}</h1>
             <p className="text-blue-600 font-bold">{displayData.designation} • {displayData.department}</p>
           </div>
           

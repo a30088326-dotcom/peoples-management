@@ -211,10 +211,10 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
           Enable for Payroll
         </label>
 
-        <div className="mb-4"><label className="text-xs font-bold text-slate-500 mb-1 block">Organizational rank (separate from job designation)</label><select aria-label="Organizational rank" className="p-2 border border-slate-200 rounded-lg bg-white" value={data?.organizationalRank || 'EMPLOYEE'} onChange={e=>handleChange('organizationalRank',e.target.value)}>{['OWNER','CEO','DIRECTOR','DEPARTMENT_HEAD','MANAGER','TEAM_LEAD','SENIOR','EMPLOYEE'].map(rank=><option key={rank} value={rank}>{rank.replace(/_/g,' ')}</option>)}</select></div>
+        <div className="mb-4"><label className="input-label">Organizational rank (separate from job designation)</label><select aria-label="Organizational rank" className="p-2 border border-slate-200 rounded-lg bg-white" value={data?.organizationalRank || 'EMPLOYEE'} onChange={e=>handleChange('organizationalRank',e.target.value)}>{['OWNER','CEO','DIRECTOR','DEPARTMENT_HEAD','MANAGER','TEAM_LEAD','SENIOR','EMPLOYEE'].map(rank=><option key={rank} value={rank}>{rank.replace(/_/g,' ')}</option>)}</select></div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Company / Legal Entity *</label>
+            <label className="input-label">Company / Legal Entity *</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg bg-white"
               value={data?.companyId || ''} onChange={e => handleChange('companyId', e.target.value)} required>
               <option value="">-- Select Company --</option>
@@ -222,11 +222,11 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Employee Number *</label>
+            <label className="input-label">Employee Number *</label>
             <input type="text" className="w-full p-2 border border-slate-200 rounded-lg bg-slate-100" value={data?.employeeNumber || ''} onChange={e => handleChange('employeeNumber', e.target.value)} placeholder="Auto-generated" readOnly />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Company Join Date *</label>
+            <label className="input-label">Company Join Date *</label>
             <input type="date" className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={data?.dateJoined || ''} onChange={e => {
               const val = e.target.value;
               const updates: any = { dateJoined: val };
@@ -242,7 +242,7 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
             }} required />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Employment Type *</label>
+            <label className="input-label">Employment Type *</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={data?.employmentTypeId || ''} onChange={e => {
               const val = e.target.value;
               update({
@@ -259,18 +259,18 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           {isConfirmed && (
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Permanent Effective Date</label>
+              <label className="input-label">Permanent Effective Date</label>
               <input type="date" className="w-full p-2 border border-slate-200 rounded-lg bg-slate-50" value={data?.permanentEffectiveDate || ''} readOnly />
             </div>
           )}
           {isProbation && (
             <>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Probation Start Date</label>
+                <label className="input-label">Probation Start Date</label>
                 <input type="date" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.probationStartDate || ''} onChange={e => handleChange('probationStartDate', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Expected Confirmation Date</label>
+                <label className="input-label">Expected Confirmation Date</label>
                 <input type="date" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.expectedConfirmationDate || ''} onChange={e => handleChange('expectedConfirmationDate', e.target.value)} />
               </div>
             </>
@@ -278,11 +278,11 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
           {isContract && (
             <>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Contract Start Date *</label>
+                <label className="input-label">Contract Start Date *</label>
                 <input type="date" className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={data?.contractStartDate || ''} onChange={e => handleChange('contractStartDate', e.target.value)} required={isContract} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Contract End Date *</label>
+                <label className="input-label">Contract End Date *</label>
                 <input type="date" className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={data?.contractEndDate || ''} onChange={e => handleChange('contractEndDate', e.target.value)} required={isContract} />
               </div>
             </>
@@ -340,22 +340,22 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
         <h3 className="text-sm font-bold text-slate-700 mb-4 border-b pb-2">Organisation & Job Assignment</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Business Unit / Division *</label>
+            <label className="input-label">Business Unit / Division *</label>
             <input type="text" className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={workstationData?.businessUnit || ''} onChange={e => handleWorkstationChange('businessUnit', e.target.value)} required />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Department *</label>
+            <label className="input-label">Department *</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={workstationData?.departmentId || ''} onChange={e => handleWorkstationChange('departmentId', e.target.value)} required>
               <option value="">-- Select Department --</option>
               {eimData.departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Section / Team / Unit</label>
+            <label className="input-label">Section / Team / Unit</label>
             <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.section || ''} onChange={e => handleWorkstationChange('section', e.target.value)} />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Work Location *</label>
+            <label className="input-label">Work Location *</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={workstationData?.locationId || ''} onChange={e => handleWorkstationChange('locationId', e.target.value)} required>
               <option value="">-- Select Location --</option>
               {eimData.locations.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
@@ -365,7 +365,7 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Designation / Job Title *</label>
+            <label className="input-label">Designation / Job Title *</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={workstationData?.designationId || ''} onChange={e => {
               const val = e.target.value;
               const dName = eimData.designations.find((d: any) => d.id === val)?.name || '';
@@ -377,14 +377,14 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Job Grade</label>
+            <label className="input-label">Job Grade</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.salaryGradeId || ''} onChange={e => handleWorkstationChange('salaryGradeId', e.target.value)}>
               <option value="">-- Select Salary Grade --</option>
               {eimData.salaryGrades.map(sg => <option key={sg.id} value={sg.id}>{sg.name}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Functional Role</label>
+            <label className="input-label">Functional Role</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.functionalRoleId || ''} onChange={e => handleWorkstationChange('functionalRoleId', e.target.value)}>
               <option value="">-- Select Functional Role --</option>
               {eimData.functionalRoles.map(fr => <option key={fr.id} value={fr.id}>{fr.name}</option>)}
@@ -394,18 +394,18 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Indirect Supervisor</label>
+            <label className="input-label">Indirect Supervisor</label>
             <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.indirectSupervisorId || ''} onChange={e => handleWorkstationChange('indirectSupervisorId', e.target.value)} placeholder="Employee ID" />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Cost Centre</label>
+            <label className="input-label">Cost Centre</label>
             <select className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.costCentreId || ''} onChange={e => handleWorkstationChange('costCentreId', e.target.value)}>
               <option value="">-- Select Cost Centre --</option>
               {eimData.costCentres.map(cc => <option key={cc.id} value={cc.id}>{cc.name}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 mb-1 block">Cost Allocation %</label>
+            <label className="input-label">Cost Allocation %</label>
             <input type="number" className="w-full p-2 border border-slate-200 rounded-lg" value={workstationData?.costAllocationPercentage || 100} onChange={e => handleWorkstationChange('costAllocationPercentage', Number(e.target.value))} />
           </div>
         </div>
@@ -413,7 +413,7 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
 
       {/* ── Confirmation Modal ── */}
       {showConfirmDialog && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => !confirming && setShowConfirmDialog(false)}>
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => !confirming && setShowConfirmDialog(false)}>
           <div role="dialog" aria-modal="true" aria-label="Confirm as Permanent" className="bg-white rounded-2xl shadow-2xl max-h-[90dvh] overflow-y-auto w-full max-w-lg" onClick={e => e.stopPropagation()}>
             {/* Header */}
             <div className="p-6 border-b border-slate-100">
@@ -512,7 +512,7 @@ export default function EmploymentDetailsTab({ data, workstationData, update, up
                     type="button"
                     onClick={() => setShowConfirmDialog(false)}
                     disabled={confirming}
-                    className="app-action px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
+                    className="app-action btn-secondary px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
                   >
                     Cancel
                   </button>

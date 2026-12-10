@@ -25,35 +25,35 @@ export default function ProfileBasicInfo({ employee, loading }: { employee: any,
         </div>
         <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Employee Number</label>
+            <label className="input-label">Employee Number</label>
             <p className="text-slate-800 font-medium">{employee.employeeNo || 'N/A'} <span className="text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded ml-2">Read-only</span></p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Full Name</label>
+            <label className="input-label">Full Name</label>
             <p className="text-slate-800 font-medium">{personalDetails?.fullName || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Title</label>
+            <label className="input-label">Title</label>
             <p className="text-slate-800 font-medium">{personalDetails?.title || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Gender</label>
+            <label className="input-label">Gender</label>
             <p className="text-slate-800 font-medium">{personalDetails?.gender || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Nationality</label>
+            <label className="input-label">Nationality</label>
             <p className="text-slate-800 font-medium">{personalDetails?.nationality || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Date of Birth</label>
+            <label className="input-label">Date of Birth</label>
             <p className="text-slate-800 font-medium">{personalDetails?.dob || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">National ID / NIC</label>
+            <label className="input-label">National ID / NIC</label>
             <p className="text-slate-800 font-medium">{personalDetails?.nicNo || 'N/A'}</p>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Marital Status</label>
+            <label className="input-label">Marital Status</label>
             <p className="text-slate-800 font-medium">{personalDetails?.maritalStatus || personalDetails?.civilStatus || 'N/A'}</p>
           </div>
         </div>
@@ -77,19 +77,19 @@ export default function ProfileBasicInfo({ employee, loading }: { employee: any,
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
               <div className="col-span-full">
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Address Lines</label>
+                <label className="input-label">Address Lines</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.permanent?.address || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">City / Town</label>
+                <label className="input-label">City / Town</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.permanent?.city || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Postal Code</label>
+                <label className="input-label">Postal Code</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.permanent?.postalCode || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Country</label>
+                <label className="input-label">Country</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.permanent?.country || 'N/A'}</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function ProfileBasicInfo({ employee, loading }: { employee: any,
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
               <div className="col-span-full">
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Address Lines</label>
+                <label className="input-label">Address Lines</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.working?.address || 'Same as Permanent Address'}</p>
               </div>
             </div>
@@ -115,31 +115,31 @@ export default function ProfileBasicInfo({ employee, loading }: { employee: any,
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Personal Mobile</label>
+                <label className="input-label">Personal Mobile</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.residential?.personal?.mobile || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Alternate Phone</label>
+                <label className="input-label">Alternate Phone</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.residential?.personal?.alternatePhone || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">LinkedIn</label>
+                <label className="input-label">LinkedIn</label>
                 <p className="text-slate-800 font-medium break-all">{employee.contactDetails?.linkedIn || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Home Telephone</label>
+                <label className="input-label">Home Telephone</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.residential?.personal?.telephone || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Personal Email</label>
+                <label className="input-label">Personal Email</label>
                 <p className="text-slate-800 font-medium break-all">{employee.contactDetails?.residential?.personal?.email || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Official Email</label>
+                <label className="input-label">Official Email</label>
                 <p className="text-slate-800 font-medium break-all">{employee.contactDetails?.official?.email || 'N/A'}</p>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Office Telephone</label>
+                <label className="input-label">Office Telephone</label>
                 <p className="text-slate-800 font-medium">{employee.contactDetails?.official?.telephone || 'N/A'}</p>
               </div>
             </div>

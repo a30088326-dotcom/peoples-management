@@ -135,7 +135,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob" style={{ transform: 'translate(-50%, -50%)' }} />
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000" style={{ transform: 'translate(50%, 50%)' }} />
 
-        <div className="bg-white rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] anim-scale-in text-center relative z-10 border border-slate-100" style={{ maxWidth: 540, width: '100%', padding: '4rem 3rem' }}>
+        <div className="bg-white rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] anim-scale-in text-center relative z-10 border border-slate-100" style={{ maxWidth: 540, width: '100%', padding: '4rem 3rem' }}>
           <div className="relative w-28 h-28 mx-auto mb-8">
             <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ background: '#2563eb' }} />
             <div className="relative w-28 h-28 rounded-full flex items-center justify-center shadow-2xl mx-auto"
@@ -144,7 +144,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
             </div>
           </div>
           
-          <h2 className="text-4xl font-black mb-4 text-slate-800" style={{ letterSpacing: '-0.04em' }}>
+          <h2 className="text-2xl font-extrabold mb-4 text-slate-800" style={{ letterSpacing: '-0.04em' }}>
             {result.sent ? 'Invitation Email Sent' : 'Invitation Created'}
           </h2>
           
@@ -238,7 +238,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                 <input className="input-field"
                   value={form.name} onChange={e => set('name', e.target.value)} />
               </div>
-              {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
+              {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
             </div>
             <div>
               <label className="input-label">Email <span className="text-red-400">*</span></label>
@@ -246,7 +246,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                 <input className="input-field" type="email"
                   value={form.email} onChange={e => set('email', e.target.value)} />
               </div>
-              {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
             </div>
           </div>
 
@@ -260,7 +260,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                 </select>
                 <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
-              {errors.designation && <p className="text-xs text-red-500 mt-1">{errors.designation}</p>}
+              {errors.designation && <p className="mt-1 text-xs text-red-600">{errors.designation}</p>}
             </div>
             <div>
               <label className="input-label">Team <span className="text-red-400">*</span></label>
@@ -271,7 +271,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                 </select>
                 <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
-              {errors.team && <p className="text-xs text-red-500 mt-1">{errors.team}</p>}
+              {errors.team && <p className="mt-1 text-xs text-red-600">{errors.team}</p>}
             </div>
           </div>
 
@@ -285,7 +285,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                 </select>
                 <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
-              {errors.employmentType && <p className="text-xs text-red-500 mt-1">{errors.employmentType}</p>}
+              {errors.employmentType && <p className="mt-1 text-xs text-red-600">{errors.employmentType}</p>}
             </div>
             <div>
               <label className="input-label">Joining Date <span className="text-red-400">*</span></label>
@@ -298,7 +298,7 @@ export default function InviteForm({ onNavigate, onInviteSent }: InviteFormProps
                   onChange={e => set('joinedDate', e.target.value)} 
                 />
               </div>
-              {errors.joinedDate && <p className="text-xs text-red-500 mt-1">{errors.joinedDate}</p>}
+              {errors.joinedDate && <p className="mt-1 text-xs text-red-600">{errors.joinedDate}</p>}
             </div>
           </div>
 

@@ -67,19 +67,19 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
           <h4 className="font-bold text-slate-700 mb-3 text-sm">Personal Contact</h4>
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Personal Mobile</label>
+              <label className="input-label">Personal Mobile</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.personal?.mobile || ''} onChange={e => handleChange('personal', 'mobile', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block" htmlFor="employee-alternate-phone">Alternate Phone</label>
+              <label className="input-label" htmlFor="employee-alternate-phone">Alternate Phone</label>
               <input id="employee-alternate-phone" type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.personal?.alternatePhone || ''} onChange={e => handleChange('personal', 'alternatePhone', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Personal Email</label>
+              <label className="input-label">Personal Email</label>
               <input type="email" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.personal?.email || ''} onChange={e => handleChange('personal', 'email', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">LinkedIn Profile</label>
+              <label className="input-label">LinkedIn Profile</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.linkedIn || ''} onChange={e => handleFlatChange('linkedIn', e.target.value)} placeholder="https://linkedin.com/in/..." />
             </div>
           </div>
@@ -90,21 +90,21 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
           <h4 className="font-bold text-slate-700 mb-3 text-sm">Official Contact</h4>
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Official Email</label>
+              <label className="input-label">Official Email</label>
               <input type="email" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.official?.email || ''} onChange={e => handleChange('official', 'email', e.target.value)} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Official Mobile</label>
+                <label className="input-label">Official Mobile</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.official?.mobile || ''} onChange={e => handleChange('official', 'mobile', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Extension</label>
+                <label className="input-label">Extension</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.official?.ext || ''} onChange={e => handleChange('official', 'ext', e.target.value)} />
               </div>
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Work Location</label>
+              <label className="input-label">Work Location</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.official?.workLocation || ''} onChange={e => handleChange('official', 'workLocation', e.target.value)} />
             </div>
           </div>
@@ -117,26 +117,26 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
           <h4 className="font-bold text-slate-700 mb-3 text-sm">Permanent Address</h4>
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Address</label>
+              <label className="input-label">Address</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.permanent?.address || ''} onChange={e => handleChange('permanent', 'address', e.target.value)} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">City</label>
+                <label className="input-label">City</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.permanent?.city || ''} onChange={e => handleChange('permanent', 'city', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Postal Code</label>
+                <label className="input-label">Postal Code</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.permanent?.postalCode || ''} onChange={e => handleChange('permanent', 'postalCode', e.target.value)} />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Province/State</label>
+                <label className="input-label">Province/State</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.permanent?.province || ''} onChange={e => handleChange('permanent', 'province', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Country</label>
+                <label className="input-label">Country</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.permanent?.country || ''} onChange={e => handleChange('permanent', 'country', e.target.value)} />
               </div>
             </div>
@@ -154,26 +154,26 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
           </div>
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Address</label>
+              <label className="input-label">Address</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.working?.address || ''} onChange={e => handleChange('working', 'address', e.target.value)} disabled={data?.working?.sameAsPermanent} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">City</label>
+                <label className="input-label">City</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.working?.city || ''} onChange={e => handleChange('working', 'city', e.target.value)} disabled={data?.working?.sameAsPermanent} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Postal Code</label>
+                <label className="input-label">Postal Code</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.working?.postalCode || ''} onChange={e => handleChange('working', 'postalCode', e.target.value)} disabled={data?.working?.sameAsPermanent} />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Province/State</label>
+                <label className="input-label">Province/State</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.working?.province || ''} onChange={e => handleChange('working', 'province', e.target.value)} disabled={data?.working?.sameAsPermanent} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Country</label>
+                <label className="input-label">Country</label>
                 <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data?.working?.country || ''} onChange={e => handleChange('working', 'country', e.target.value)} disabled={data?.working?.sameAsPermanent} />
               </div>
             </div>
@@ -183,7 +183,7 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
 
       {/* Preferences */}
       <div className="border border-slate-200 p-4 rounded-xl">
-        <label className="text-sm font-bold text-slate-700 mb-2 block">Primary Contact Preference</label>
+        <label className="input-label">Primary Contact Preference</label>
         <select className="p-2 border border-slate-200 rounded-lg w-full md:w-1/2" value={data?.primaryContactPreference || 'personal_mobile'} onChange={e => handleFlatChange('primaryContactPreference', e.target.value)}>
           <option value="personal_mobile">Personal Mobile</option>
           <option value="personal_email">Personal Email</option>
@@ -215,30 +215,30 @@ export default function ContactDetailsTab({ data, update }: { data: any, update:
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Contact Name *</label>
+                  <label className="input-label">Contact Name *</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={contact.name} onChange={e => updateEmergencyContact(idx, 'name', e.target.value)} required />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Relationship *</label>
+                  <label className="input-label">Relationship *</label>
                   <select className="w-full p-2 border border-slate-200 rounded-lg text-sm bg-white" value={contact.relationship} onChange={e => updateEmergencyContact(idx, 'relationship', e.target.value)} required>
                     <option value="">Select Relationship</option>
                     {relationshipTypes.map(rt => <option key={rt.id} value={rt.name}>{rt.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Priority *</label>
+                  <label className="input-label">Priority *</label>
                   <input type="number" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={contact.priority} onChange={e => updateEmergencyContact(idx, 'priority', parseInt(e.target.value))} required />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Primary Phone Number *</label>
+                  <label className="input-label">Primary Phone Number *</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={contact.primaryPhone} onChange={e => updateEmergencyContact(idx, 'primaryPhone', e.target.value)} required />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Alternative Phone Number</label>
+                  <label className="input-label">Alternative Phone Number</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={contact.altPhone} onChange={e => updateEmergencyContact(idx, 'altPhone', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Address</label>
+                  <label className="input-label">Address</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={contact.address} onChange={e => updateEmergencyContact(idx, 'address', e.target.value)} />
                 </div>
               </div>

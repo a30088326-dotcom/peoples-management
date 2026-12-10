@@ -158,7 +158,7 @@ export default function ApprovalModal({
           )}
         </AnimatePresence>
 
-        {error && <p role="alert" className="mb-4 text-sm text-red-600">{error}</p>}
+        {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
         {/* Submit */}
         <button
           onClick={handleSubmit}

@@ -42,7 +42,7 @@ export default function AttendanceReports() {
     <div className="p-8 space-y-8 bg-slate-50 min-h-[600px] rounded-2xl">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <FileBarChart2 className="text-indigo-600" /> Attendance Reports
           </h2>
           <p className="text-sm text-slate-500 mt-1">Analytics and data exports for payroll processing</p>
@@ -63,9 +63,9 @@ export default function AttendanceReports() {
         <label className="text-sm">To<input aria-label="Report to date" className="input-field" type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>
         <label className="text-sm">Employee / shift<input aria-label="Search report" className="input-field" value={query} onChange={e=>setQuery(e.target.value)}/></label>
         <label className="text-sm">Status<select aria-label="Report status" className="input-field" value={status} onChange={e=>setStatus(e.target.value)}><option value="">All statuses</option>{Array.from(new Set(records.map(row=>row.status).filter(Boolean))).map(value=><option key={value} value={value}>{value}</option>)}</select></label>
-        <button onClick={()=>{setFrom('');setTo('');setQuery('');setStatus('');}} className="app-action text-sm underline">Clear filters</button>
+        <button onClick={()=>{setFrom('');setTo('');setQuery('');setStatus('');}} className="app-action btn-secondary text-sm underline">Clear filters</button>
       </div>}
-      {invalidRange && <p role="alert" className="text-red-600">The end date must be on or after the start date.</p>}
+      {invalidRange && <p role="alert" className="text-sm text-red-700">The end date must be on or after the start date.</p>}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[repeat(3,minmax(0,13rem))]">
         {[
