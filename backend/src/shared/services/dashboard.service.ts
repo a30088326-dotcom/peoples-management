@@ -2,6 +2,7 @@ import type { RowDataPacket } from 'mysql2/promise';
 import { db } from '../../lib/db';
 import { organizationAccess } from './organization.service';
 import { dashboardInputsNative } from './dashboard.dynamo';
+import { repository } from '../../storage/repository';
 export const localToday = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export const rosterCategory = (shift: {shiftType?:string;startTime?:string;[key:string]:unknown}) => {
   const type=shift.shiftType||'';
@@ -15,10 +16,20 @@ export const rosterCategory = (shift: {shiftType?:string;startTime?:string;[key:
 };
 export async function dashboardFor(userId: string) {
   const access = await organizationAccess(userId);
-  const employees = access.employees.filter(e => access.visibleIds.includes(e.id));
+  const visible = new Set(access.visibleIds);
+  const employeesInScope = access.employees.filter(e => visible.has(e.id));
+  const usesDynamo = process.env.DATABASE_PROVIDER === 'dynamodb';
+  const linkedUsers = new Set(employeesInScope.flatMap(e => e.userId ? [e.userId] : []));
+  // Deactivating a login must not remove employee history. Exclude that account
+  // from these current dashboard metrics without changing the HR profile.
+  const inactive = linkedUsers.size === 0 ? [] : usesDynamo
+    ? await repository().find('users', u => linkedUsers.has(u.id) && Number(u.isActive) !== 1)
+    : (await db.query<RowDataPacket[]>('SELECT id FROM users WHERE id IN (?) AND COALESCE(isActive, 0) <> 1', [[...linkedUsers]]))[0];
+  const inactiveIds = new Set(inactive.map(u => u.id));
+  const employees = employeesInScope.filter(e => !e.userId || !inactiveIds.has(e.userId));
   const ids = employees.map(e=>e.id); const users = employees.map(e=>e.userId).filter(Boolean);
   const date = localToday();
-  const native = process.env.DATABASE_PROVIDER === 'dynamodb' ? await dashboardInputsNative(ids, users as string[], date) : null;
+  const native = usesDynamo ? await dashboardInputsNative(ids, users as string[], date) : null;
   const [attendance] = native ? [native.attendance] : await db.query<RowDataPacket[]>('SELECT employeeId,status,isLate,inTime,outTime FROM attendance_records WHERE employeeId IN (?) AND date=?', [ids.length?ids:[''],date]);
   const [leave] = native ? [native.leave] : await db.query<RowDataPacket[]>(`SELECT applicantId,status,startDate,endDate,totalDays,approverId FROM leave_applications WHERE applicantId IN (?)`, [users.length?users:['']]);
   const [exceptions] = native ? [native.exceptions] : await db.query<RowDataPacket[]>(`SELECT COUNT(*) AS n FROM attendance_exceptions WHERE employeeId IN (?) AND status='PENDING'`, [ids.length?ids:['']]);
