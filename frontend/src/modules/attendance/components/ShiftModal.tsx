@@ -159,11 +159,11 @@ export default function ShiftModal({ shift, initialData, onClose }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Shift Code</label>
+              <label className="input-label">Shift Code</label>
               <input required type="text" value={formData.code} onChange={e => updateField('code', e.target.value)} disabled={!!shift} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm disabled:bg-slate-50" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Shift Name</label>
+              <label className="input-label">Shift Name</label>
               <input required type="text" value={formData.name} onChange={e => updateField('name', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               {additionalShifts.map((additionalShift, index) => (
                 <div key={additionalShift.id || index} className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/40 p-3">
@@ -225,11 +225,11 @@ export default function ShiftModal({ shift, initialData, onClose }: Props) {
 
           <div className="grid grid-cols-4 gap-4 border-t border-slate-100 pt-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Start Time</label>
+              <label className="input-label">Start Time</label>
               <input required type="time" value={formData.startTime} onChange={e => updateField('startTime', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">End Time</label>
+              <label className="input-label">End Time</label>
               <input required type="time" value={formData.endTime} onChange={e => updateField('endTime', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
             <div className="col-span-2 flex items-center gap-2 mt-6">
@@ -240,19 +240,19 @@ export default function ShiftModal({ shift, initialData, onClose }: Props) {
 
           <div className="grid grid-cols-4 gap-4 border-t border-slate-100 pt-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Total Hours</label>
+              <label className="input-label">Total Hours</label>
               <input required type="number" step="0.5" value={formData.totalHours} onChange={e => updateField('totalHours', parseFloat(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Break (Hrs)</label>
+              <label className="input-label">Break (Hrs)</label>
               <input required type="number" step="0.5" value={formData.breakDuration} onChange={e => updateField('breakDuration', parseFloat(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Late Grace (Mins)</label>
+              <label className="input-label">Late Grace (Mins)</label>
               <input required type="number" value={formData.graceLate} onChange={e => updateField('graceLate', parseInt(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Early Grace (Mins)</label>
+              <label className="input-label">Early Grace (Mins)</label>
               <input required type="number" value={formData.graceEarly} onChange={e => updateField('graceEarly', parseInt(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function ShiftModal({ shift, initialData, onClose }: Props) {
         </form>
 
         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-3">
-          <button type="button" onClick={() => onClose(false)} className="app-action px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-200/50 rounded-lg transition-colors">
+          <button type="button" onClick={() => onClose(false)} className="app-action btn-secondary px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-200/50 rounded-lg transition-colors">
             Cancel
           </button>
           <button type="button" onClick={handleSubmit} disabled={loading} className="app-action px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center gap-2">

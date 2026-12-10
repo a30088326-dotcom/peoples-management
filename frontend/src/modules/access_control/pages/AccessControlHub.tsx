@@ -100,7 +100,7 @@ export default function AccessControlHub() {
           <Shield size={20} className="text-white" />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Access Control</h2>
+          <h2 className="text-lg font-bold text-slate-800">Access Control</h2>
           <p className="text-sm text-slate-500">Manage employee access to HR modules and system functions.</p>
         </div>
       </div>
@@ -121,15 +121,15 @@ export default function AccessControlHub() {
                 className="w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500/20 bg-white"
               />
             </div>
-            <select value={deptFilter}   onChange={e => setDeptFilter(e.target.value)}   className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
+            <select value={deptFilter}   onChange={e => setDeptFilter(e.target.value)}   className="w-full sm:w-auto px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
               <option value="">All Departments</option>
               {uniqueDepts.map(d => <option key={d as string} value={d as string}>{d as string}</option>)}
             </select>
-            <select value={desigFilter}  onChange={e => setDesigFilter(e.target.value)}  className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
+            <select value={desigFilter}  onChange={e => setDesigFilter(e.target.value)}  className="w-full sm:w-auto px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
               <option value="">All Designations</option>
               {uniqueDesigs.map(d => <option key={d as string} value={d as string}>{d as string}</option>)}
             </select>
-            <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
+            <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="w-full sm:w-auto px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
               <option value="">All Statuses</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
@@ -186,7 +186,7 @@ export default function AccessControlHub() {
                       <td data-label="Actions" className="px-5 py-3.5 text-right">
                         <button
                           onClick={() => loadPermissions(user)}
-                          className="app-action px-3 py-1.5 bg-indigo-50 text-indigo-600 font-medium text-xs rounded-lg hover:bg-indigo-100 transition-colors"
+                          className="app-action btn-secondary app-action-small px-3 py-1.5 bg-indigo-50 text-indigo-600 font-medium text-xs rounded-lg hover:bg-indigo-100 transition-colors"
                         >
                           Manage Access
                         </button>
@@ -201,7 +201,7 @@ export default function AccessControlHub() {
       ) : (
         /* ── Permission Editor ── */
         <div className="space-y-4">
-          <button onClick={closeEditor} disabled={saving} className="app-action text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1">
+          <button onClick={closeEditor} disabled={saving} className="app-action btn-secondary text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1">
              Back to Users
           </button>
 
@@ -269,7 +269,7 @@ export default function AccessControlHub() {
                 <AlertCircle className="text-red-500 mt-0.5 shrink-0" size={18} />
                 <div>
                   <h4 className="font-bold text-red-800 text-sm">Super Admin</h4>
-                  <p className="text-sm text-red-600">Super Admin has full, unrestricted access to all modules. Permissions cannot be edited.</p>
+                  <p className="text-sm text-red-700">Super Admin has full, unrestricted access to all modules. Permissions cannot be edited.</p>
                 </div>
               </div>
             )}
@@ -342,7 +342,7 @@ export default function AccessControlHub() {
 
       {/* Delete Warning Modal */}
       {showDeleteWarning && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 mx-4">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">

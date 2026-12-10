@@ -83,7 +83,7 @@ export default function ShiftManagement() {
     <div className="p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <Settings2 className="text-indigo-600" /> Shift Management
           </h2>
           <p className="text-sm text-slate-500 mt-1">Configure reusable work-time templates and rules</p>

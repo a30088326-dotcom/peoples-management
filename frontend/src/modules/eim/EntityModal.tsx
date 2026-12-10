@@ -172,30 +172,30 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4 flex-1 overflow-y-auto">
-          {error&&<p role="alert" className="text-sm text-red-600">{error}</p>}
+          {error&&<p role="alert" className="text-sm text-red-700">{error}</p>}
           
           {entityType === 'designation' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Code</label>
+                  <label className="input-label">Code</label>
                   <input required type="text" value={formData.code || ''} onChange={e => updateField('code', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                  <label className="input-label">Name</label>
                   <input required type="text" value={formData.name || ''} onChange={e => updateField('name', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Corporate Title</label>
+                  <label className="input-label">Corporate Title</label>
                   <select value={formData.corporateTitleId || ''} onChange={e => updateField('corporateTitleId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Corporate Title</option>
                     {corporateTitles.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Salary Grade</label>
+                  <label className="input-label">Salary Grade</label>
                   <select value={formData.salaryGradeId || ''} onChange={e => updateField('salaryGradeId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Salary Grade</option>
                     {salaryGrades.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -204,7 +204,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Department</label>
+                  <label className="input-label">Department</label>
                   <select value={formData.departmentId || ''} onChange={e => updateField('departmentId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Department</option>
                     {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
@@ -218,14 +218,14 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Company</label>
+                  <label className="input-label">Company</label>
                   <select value={formData.companyId || ''} onChange={e => updateField('companyId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Company</option>
                     {companies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Department</label>
+                  <label className="input-label">Department</label>
                   <select value={formData.departmentId || ''} onChange={e => updateField('departmentId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Department</option>
                     {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
@@ -240,7 +240,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
               <fieldset className="p-3 border rounded-xl"><legend className="text-sm">Eligible salary grades</legend>{salaryGrades.map(grade=><label key={grade.id} className="flex items-center gap-2 text-sm py-1"><input type="checkbox" checked={(formData.eligibleSalaryGrades||[]).includes(grade.id)} onChange={e=>updateField('eligibleSalaryGrades',e.target.checked?[...(formData.eligibleSalaryGrades||[]),grade.id]:(formData.eligibleSalaryGrades||[]).filter((id:string)=>id!==grade.id))}/>{grade.name} ({grade.code})</label>)}</fieldset>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Benefit Category</label>
+                  <label className="input-label">Benefit Category</label>
                   <select required value={formData.category || ''} onChange={e => updateField('category', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Category</option>
                     {formData.category&&!['Cash Benefit','Non-cash Benefit Category','Non-cash Benefit'].includes(formData.category)&&<option value={formData.category}>{formData.category}</option>}
@@ -258,11 +258,11 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Default Amount</label>
+                  <label className="input-label">Default Amount</label>
                   <input type="number" step="0.01" value={formData.defaultAmount ?? ''} onChange={e => updateField('defaultAmount', e.target.value===''?null:Number(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Currency</label>
+                  <label className="input-label">Currency</label>
                   <input type="text" value={formData.currency || 'LKR'} onChange={e => updateField('currency', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
           {entityType === 'geography' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Geography Type</label>
+                <label className="input-label">Geography Type</label>
                 <select required value={formData.geoType || ''} onChange={e => updateField('geoType', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                   <option value="">Select Level</option>
                   <option value="Country">Country</option>
@@ -283,7 +283,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Parent Geography</label>
+                <label className="input-label">Parent Geography</label>
                 <select value={formData.parentId || ''} onChange={e => updateField('parentId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                   <option value="">No Parent</option>
                   {geographies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -295,11 +295,11 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
           {entityType !== 'designation' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Code</label>
+                <label className="input-label">Code</label>
                 <input required type="text" value={formData.code || ''} onChange={e => updateField('code', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                <label className="input-label">Name</label>
                 <input required type="text" value={formData.name || ''} onChange={e => updateField('name', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               </div>
             </div>
@@ -320,31 +320,31 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Reg Number</label>
+                  <label className="input-label">Reg Number</label>
                   <input type="text" value={formData.registrationNumber || ''} onChange={e => updateField('registrationNumber', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Tax Number</label>
+                  <label className="input-label">Tax Number</label>
                   <input type="text" value={formData.taxNumber || ''} onChange={e => updateField('taxNumber', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Contact Number</label>
+                  <label className="input-label">Contact Number</label>
                   <input type="text" value={formData.contactNumber || ''} onChange={e => updateField('contactNumber', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                  <label className="input-label">Email</label>
                   <input type="email" value={formData.email || ''} onChange={e => updateField('email', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Address</label>
+                  <label className="input-label">Address</label>
                   <input type="text" value={formData.address || ''} onChange={e => updateField('address', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Country</label>
+                  <label className="input-label">Country</label>
                   <input type="text" value={formData.country || ''} onChange={e => updateField('country', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
@@ -355,14 +355,14 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Company</label>
+                  <label className="input-label">Company</label>
                   <select value={formData.companyId || ''} onChange={e => updateField('companyId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Company...</option>
                     {companies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Location Type</label>
+                  <label className="input-label">Location Type</label>
                   <select value={formData.locationType || ''} onChange={e => updateField('locationType', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select...</option>
                     <option value="Headquarters">Headquarters</option>
@@ -373,21 +373,21 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Address</label>
+                  <label className="input-label">Address</label>
                   <input type="text" value={formData.address || ''} onChange={e => updateField('address', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">City</label>
+                  <label className="input-label">City</label>
                   <input type="text" value={formData.city || ''} onChange={e => updateField('city', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Province/State</label>
+                  <label className="input-label">Province/State</label>
                   <input type="text" value={formData.province || ''} onChange={e => updateField('province', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Country</label>
+                  <label className="input-label">Country</label>
                   <input type="text" value={formData.country || ''} onChange={e => updateField('country', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
                 </div>
               </div>
@@ -397,7 +397,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
           {entityType === 'corporateTitle' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Level (Numeric)</label>
+                <label className="input-label">Level (Numeric)</label>
                 <input required type="number" value={formData.level || ''} onChange={e => updateField('level', parseInt(e.target.value))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               </div>
             </div>
@@ -407,7 +407,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Structure Type</label>
+                  <label className="input-label">Structure Type</label>
                   <select required value={formData.structureType || 'Department'} onChange={e => updateField('structureType', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="Company">Company</option>
                     <option value="Division">Division</option>
@@ -417,7 +417,7 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Parent Structure</label>
+                  <label className="input-label">Parent Structure</label>
                   <select value={formData.parentId || ''} onChange={e => updateField('parentId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">No Parent</option>
                     {departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
@@ -426,14 +426,14 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Company</label>
+                  <label className="input-label">Company</label>
                   <select value={formData.companyId || ''} onChange={e => updateField('companyId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Company</option>
                     {companies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Location</label>
+                  <label className="input-label">Location</label>
                   <select value={formData.locationId || ''} onChange={e => updateField('locationId', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="">Select Location</option>
                     {locations.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
@@ -446,18 +446,18 @@ export default function EntityModal({ entityType, initialData, onClose }: Props)
           {showEffectiveDates && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Effective Start Date</label>
+                <label className="input-label">Effective Start Date</label>
                 <input type="date" value={formData.effectiveStartDate || ''} onChange={e => updateField('effectiveStartDate', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Effective End Date</label>
+                <label className="input-label">Effective End Date</label>
                 <input type="date" value={formData.effectiveEndDate || ''} onChange={e => updateField('effectiveEndDate', e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" />
               </div>
             </div>
           )}
 
           <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
-            <button type="button" onClick={() => onClose(false)} className="app-action px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors">
+            <button type="button" onClick={() => onClose(false)} className="app-action btn-secondary px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors">
               Cancel
             </button>
             <button type="submit" disabled={loading} className="app-action px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center gap-2">

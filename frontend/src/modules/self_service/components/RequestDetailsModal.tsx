@@ -45,7 +45,7 @@ export function RequestDetailsModal({ request, onClose }: RequestDetailsModalPro
     <div role="dialog" aria-modal="true" aria-label="Request Details" className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
         <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-800">Request Details</h2>
+          <h2 className="text-lg font-bold text-slate-800">Request Details</h2>
           <button aria-label="Close request details" onClick={onClose} className="app-action text-slate-400 hover:text-slate-600 transition-colors app-action-icon">
             <X size={24} />
           </button>

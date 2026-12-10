@@ -129,20 +129,20 @@ export default function AttachmentsTab({ employeeId }: { employeeId?: string }) 
             
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4 pr-8">
               <div className="col-span-2">
-                <label className="text-xs font-bold text-slate-500 mb-1 block">File Name</label>
+                <label className="input-label">File Name</label>
                 <div className="w-full p-2 border border-slate-200 rounded-lg text-sm bg-slate-50 font-mono overflow-hidden text-ellipsis">
                   {doc.originalName || doc.fileName}
                 </div>
                 {doc.category && <p className="mt-1 text-xs text-slate-500">{doc.category}</p>}
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Uploaded By</label>
+                <label className="input-label">Uploaded By</label>
                 <div className="w-full p-2 border border-slate-200 rounded-lg text-sm bg-slate-50">
                   {doc.uploadedBy || 'Employee record'}
                 </div>
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Uploaded At</label>
+                <label className="input-label">Uploaded At</label>
                 <div className="w-full p-2 border border-slate-200 rounded-lg text-sm bg-slate-50">
                   {doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleString() : '-'}
                 </div>

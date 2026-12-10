@@ -101,7 +101,7 @@ export default function MyRequests({ employee, loading: empLoading }: { employee
       {/* Header */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">My Requests</h2>
+          <h2 className="text-lg font-bold text-slate-800">My Requests</h2>
           <p className="text-slate-500 text-sm mt-1">Track leave, attendance corrections and profile changes sent for approval.</p>
         </div>
         <button
@@ -115,7 +115,7 @@ export default function MyRequests({ employee, loading: empLoading }: { employee
       </div>
 
       {visibleRequests.length === 0 ? (
-        <div className="bg-slate-50 p-12 rounded-3xl border border-slate-200 flex flex-col items-center justify-center text-center">
+        <div className="bg-slate-50 p-12 rounded-2xl border border-slate-200 flex flex-col items-center justify-center text-center">
           <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 shadow-sm">
             <Info size={32} />
           </div>
@@ -164,7 +164,7 @@ export default function MyRequests({ employee, loading: empLoading }: { employee
                       <div className="flex justify-end gap-2">
                         <button 
                           onClick={() => setViewingRequest(req)}
-                          className="app-action text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100"
+                          className="app-action btn-secondary app-action-small text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100"
                         >
                           View Details
                         </button>
@@ -190,7 +190,7 @@ export default function MyRequests({ employee, loading: empLoading }: { employee
                               }
                             }
                           }}
-                          className="app-action text-sm font-bold transition-colors px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 disabled:text-slate-400 disabled:bg-slate-50 disabled:cursor-not-allowed"
+                          className="app-action btn-secondary app-action-small text-sm font-bold transition-colors px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 disabled:text-slate-400 disabled:bg-slate-50 disabled:cursor-not-allowed"
                           disabled={req.type === 'Missed Attendance' || !(req.status?.startsWith('PENDING') || (req.type !== 'Profile Change' && req.status === 'APPROVED'))}
                         >
                           Cancel
@@ -205,7 +205,7 @@ export default function MyRequests({ employee, loading: empLoading }: { employee
         </div>
       )}
 
-      {error&&<p role="alert" className="text-red-700">{error}</p>}
+      {error&&<p role="alert" className="text-sm text-red-700">{error}</p>}
       <TeamProfileRequests/>
       {viewingRequest && (
         <RequestDetailsModal 

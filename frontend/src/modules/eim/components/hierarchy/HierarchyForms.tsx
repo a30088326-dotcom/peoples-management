@@ -52,18 +52,18 @@ export function AddEditNodeForm({ node, parentId, hierarchyConfig, onClose, onSu
       <div role="dialog" aria-modal="true" aria-label={isEdit?'Edit Unit':'Add Unit'} className="bg-white rounded-xl shadow-xl w-full max-w-lg border border-slate-200 flex flex-col">
         <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-xl">
           <h2 className="text-lg font-bold text-slate-800">{isEdit ? 'Edit Unit' : 'Add Unit'}</h2>
-          <button onClick={onClose} className="app-action p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 app-action-icon"><X size={18} /></button>
+          <button onClick={onClose} className="app-action app-action-ghost app-action-icon p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 app-action-icon"><X size={18} /></button>
         </div>
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto max-h-[70vh] flex flex-col gap-4">
           {error && <div className="p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">{error}</div>}
           
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">Unit Code *</label>
+              <label className="input-label">Unit Code *</label>
               <input type="text" required value={formData.code} onChange={e => setFormData({...formData, code: e.target.value})} className="w-full p-2 border rounded-lg text-sm bg-slate-50" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">Unit Type *</label>
+              <label className="input-label">Unit Type *</label>
               <select required value={formData.structureType} onChange={e => setFormData({...formData, structureType: e.target.value})} className="w-full p-2 border rounded-lg text-sm bg-slate-50">
                 <option value="">Select Type</option>
                 {enabledLevels.map(l => <option key={l.id} value={l.level_name}>{l.level_name}</option>)}
@@ -72,22 +72,22 @@ export function AddEditNodeForm({ node, parentId, hierarchyConfig, onClose, onSu
           </div>
           
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Unit Name *</label>
+            <label className="input-label">Unit Name *</label>
             <input type="text" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full p-2 border rounded-lg text-sm bg-slate-50" />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Description</label>
+            <label className="input-label">Description</label>
             <textarea rows={2} value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="w-full p-2 border rounded-lg text-sm bg-slate-50 resize-none" />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Unit Head (Employee ID)</label>
+            <label className="input-label">Unit Head (Employee ID)</label>
             <input type="text" value={formData.headPositionId} onChange={e => setFormData({...formData, headPositionId: e.target.value})} className="w-full p-2 border rounded-lg text-sm bg-slate-50" />
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
-            <button type="button" onClick={onClose} className="app-action px-4 py-2 border rounded-lg text-sm font-medium hover:bg-slate-50">Cancel</button>
+            <button type="button" onClick={onClose} className="app-action btn-secondary px-4 py-2 border rounded-lg text-sm font-medium hover:bg-slate-50">Cancel</button>
             <button type="submit" disabled={loading} className="app-action px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-indigo-700">
               <Save size={16}/> {loading ? 'Saving...' : 'Save Unit'}
             </button>
@@ -149,7 +149,7 @@ export function MoveNodeForm({ node, structures, hierarchyConfig, onClose, onSuc
       <div className="bg-white rounded-xl shadow-xl w-full max-w-lg border border-slate-200 flex flex-col">
         <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-xl">
           <h2 className="text-lg font-bold text-slate-800">Move Unit</h2>
-          <button onClick={onClose} className="app-action p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 app-action-icon"><X size={18} /></button>
+          <button onClick={onClose} className="app-action app-action-ghost app-action-icon p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 app-action-icon"><X size={18} /></button>
         </div>
         
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
@@ -163,12 +163,12 @@ export function MoveNodeForm({ node, structures, hierarchyConfig, onClose, onSuc
           {error && <div className="p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">{error}</div>}
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Current Parent</label>
+            <label className="input-label">Current Parent</label>
             <div className="p-2 border rounded-lg bg-slate-100 text-slate-500 text-sm font-medium">{currentParent ? currentParent.name : 'Root (None)'}</div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">New Parent Unit *</label>
+            <label className="input-label">New Parent Unit *</label>
             <select required value={newParentId} onChange={e => setNewParentId(e.target.value)} className="w-full p-2 border rounded-lg text-sm bg-slate-50">
               <option value="">Select new parent</option>
               {validParents.map(p => (
@@ -178,7 +178,7 @@ export function MoveNodeForm({ node, structures, hierarchyConfig, onClose, onSuc
           </div>
           
           <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-2">
-            <button type="button" onClick={onClose} className="app-action px-4 py-2 border rounded-lg text-sm font-medium hover:bg-slate-50">Cancel</button>
+            <button type="button" onClick={onClose} className="app-action btn-secondary px-4 py-2 border rounded-lg text-sm font-medium hover:bg-slate-50">Cancel</button>
             <button type="submit" disabled={loading || !newParentId} className="app-action px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-indigo-700 disabled:opacity-50">
               <Save size={16}/> {loading ? 'Moving...' : 'Confirm Move'}
             </button>

@@ -37,11 +37,24 @@
   .dashboard-metric-card .w-12 { width: 36px; height: 36px; }
   .dashboard-metric-card .text-4xl { font-size: 1.75rem; }
   .dashboard-metric-card .mb-4 { margin-bottom: 10px; }
-  .onboarding-flow .card { padding: 20px; border-radius: 20px; }
+  .onboarding-flow .card { padding: 20px; border-radius: var(--radius-card); }
   .candidate-shell > header { padding-left: 16px; padding-right: 16px; }
   .candidate-shell .step-ring { width: 34px; height: 34px; }
   .responsive-data-table { display: block; width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
   .responsive-data-table th, .responsive-data-table td { min-width: 96px; }
+  .app-main[data-current-module="performance"] [class*="grid-cols-["] { grid-template-columns: minmax(0, 1fr); }
+  .app-main[data-current-module="self_service"] .text-4xl, .app-main[data-current-module="self_service"] .text-5xl { font-size: 1.75rem; line-height: 1.2; }
+  body:has(.holiday-calendar-footer) .hrbot-floating:not(:has(header)) { bottom: 110px; }
+  .hrbot-floating { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  body:has(.employee-form-actions) .hrbot-floating:not(:has(header)) { bottom: 76px; }
+  .hrbot-floating:has(header), .hrbot-floating.hrbot-expanded { width: calc(100vw - 24px); height: min(680px, calc(100dvh - 24px)); bottom: 12px; }
+  .hrbot-floating header { padding: 12px; }
+  .hrbot-floating header > span { min-width: 0; font-size: 12px; }
+  .hrbot-floating header > div { flex-shrink: 0; }
+}
+
+/* Record tables become stacked cards on phones and tablets, so no column is hidden off-screen. */
+@media (max-width: 1023px) {
   .responsive-records-table { display: block; width: 100%; padding: 12px; }
   .responsive-records-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .responsive-records-table tbody { display: grid; gap: 12px; }
@@ -52,13 +65,5 @@
   .responsive-records-table td:first-child::before { display: none; }
   .responsive-records-table td > div { min-width: 0; }
   .responsive-records-table td > div > div:first-child { flex-shrink: 0; }
-  .app-main[data-current-module="performance"] [class*="grid-cols-["] { grid-template-columns: minmax(0, 1fr); }
-  .app-main[data-current-module="self_service"] .text-4xl, .app-main[data-current-module="self_service"] .text-5xl { font-size: 1.75rem; line-height: 1.2; }
-  body:has(.holiday-calendar-footer) .hrbot-floating:not(:has(header)) { bottom: 110px; }
-  .hrbot-floating { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
-  body:has(.employee-form-actions) .hrbot-floating:not(:has(header)) { bottom: 76px; }
-  .hrbot-floating:has(header), .hrbot-floating.hrbot-expanded { width: calc(100vw - 24px); height: min(680px, calc(100dvh - 24px)); bottom: 12px; }
-  .hrbot-floating header { padding: 12px; }
-  .hrbot-floating header > span { min-width: 0; font-size: 12px; }
-  .hrbot-floating header > div { flex-shrink: 0; }
+  .responsive-records-table :is(.app-action, .btn-primary, .btn-secondary, .btn-danger):not(.app-action-icon) { min-width: 0; padding-left: 12px !important; padding-right: 12px !important; white-space: nowrap; }
 }

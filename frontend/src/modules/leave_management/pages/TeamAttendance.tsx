@@ -521,7 +521,7 @@ export default function TeamAttendance() {
                         <button 
                           onClick={() => {setRejectId(exc.id);setRejectReason('');setDecisionError('');}}
                           disabled={resolving === exc.id}
-                          className="app-action flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors disabled:opacity-50"
+                          className="app-action btn-secondary flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors disabled:opacity-50"
                         >
                           <X size={16} /> Reject
                         </button>
@@ -544,7 +544,7 @@ export default function TeamAttendance() {
       )}
       </WorkspaceScrollArea>
       {decisionError&&!rejectId&&<p role="alert" className="text-red-700 p-4">{decisionError}</p>}
-      {rejectId&&<div className="fixed inset-0 z-[250] bg-slate-900/50 flex items-center justify-center p-4"><form role="dialog" aria-modal="true" aria-label="Reject attendance request" className="bg-white rounded-2xl p-6 max-w-lg w-full space-y-4" onSubmit={e=>{e.preventDefault();if(rejectReason.trim())handleResolve(rejectId,'REJECTED',rejectReason.trim());}}><h2 className="text-xl font-bold">Reject attendance request</h2><label className="block">Rejection reason<textarea className="w-full border rounded-xl p-3 mt-2" required maxLength={2000} value={rejectReason} onChange={e=>setRejectReason(e.target.value)}/></label>{decisionError&&<p role="alert" className="text-red-700">{decisionError}</p>}<div className="flex justify-end gap-3"><button type="button" className="btn-secondary" disabled={!!resolving} onClick={()=>setRejectId(null)}>Cancel</button><button className="btn-primary" disabled={!!resolving||!rejectReason.trim()}>Reject request</button></div></form></div>}
+      {rejectId&&<div className="fixed inset-0 z-[250] bg-slate-900/50 flex items-center justify-center p-4"><form role="dialog" aria-modal="true" aria-label="Reject attendance request" className="bg-white rounded-2xl p-6 max-w-lg w-full space-y-4" onSubmit={e=>{e.preventDefault();if(rejectReason.trim())handleResolve(rejectId,'REJECTED',rejectReason.trim());}}><h2 className="text-lg font-bold">Reject attendance request</h2><label className="block">Rejection reason<textarea className="w-full border rounded-xl p-3 mt-2" required maxLength={2000} value={rejectReason} onChange={e=>setRejectReason(e.target.value)}/></label>{decisionError&&<p role="alert" className="text-sm text-red-700">{decisionError}</p>}<div className="flex justify-end gap-3"><button type="button" className="btn-secondary" disabled={!!resolving} onClick={()=>setRejectId(null)}>Cancel</button><button className="btn-danger" disabled={!!resolving||!rejectReason.trim()}>Reject request</button></div></form></div>}
     </div>
   );
 }

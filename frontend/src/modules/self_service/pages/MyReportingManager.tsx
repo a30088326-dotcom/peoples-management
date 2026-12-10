@@ -72,7 +72,7 @@ export default function MyReportingManager() {
           <UserCheck className="w-5 h-5 text-blue-600" />
         </div>
         <div>
-          <h2 className="text-xl font-black text-slate-800">My Reporting Manager</h2>
+          <h2 className="text-lg font-bold text-slate-800">My Reporting Manager</h2>
           <p className="text-sm text-slate-500">Your direct reporting line in the organization</p>
         </div>
       </div>

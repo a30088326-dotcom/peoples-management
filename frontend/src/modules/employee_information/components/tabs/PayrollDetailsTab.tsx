@@ -63,38 +63,38 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
               <button type="button" onClick={() => removeDependent(idx)} className="app-action absolute top-3 right-3 text-red-500 hover:text-red-700 app-action-icon"><Trash2 size={16} /></button>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Name</label>
+                  <label className="input-label">Name</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.name} onChange={e => updateDependent(idx, 'name', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Relationship</label>
+                  <label className="input-label">Relationship</label>
                   <select className="w-full p-2 border border-slate-200 rounded-lg text-sm bg-white" value={dep.relationship} onChange={e => updateDependent(idx, 'relationship', e.target.value)}>
                     <option value="">Select Relationship</option>
                     {relationshipTypes.map(rt => <option key={rt.id} value={rt.name}>{rt.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Date of Birth</label>
+                  <label className="input-label">Date of Birth</label>
                   <input type="date" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.dob} onChange={e => updateDependent(idx, 'dob', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">NIC / Passport</label>
+                  <label className="input-label">NIC / Passport</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.nic} onChange={e => updateDependent(idx, 'nic', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Contact Details</label>
+                  <label className="input-label">Contact Details</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.contact} onChange={e => updateDependent(idx, 'contact', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Benefit Eligibility</label>
+                  <label className="input-label">Benefit Eligibility</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" placeholder="e.g. Medical" value={dep.benefitEligibility} onChange={e => updateDependent(idx, 'benefitEligibility', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Nominee Type</label>
+                  <label className="input-label">Nominee Type</label>
                   <input type="text" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.type} onChange={e => updateDependent(idx, 'type', e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">Nominee Percentage (%)</label>
+                  <label className="input-label">Nominee Percentage (%)</label>
                   <input type="number" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={dep.percentage} onChange={e => updateDependent(idx, 'percentage', parseFloat(e.target.value))} />
                 </div>
               </div>
@@ -112,15 +112,15 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
           <h4 className="font-bold text-slate-700 mb-3 text-sm">Statutory Details</h4>
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Applicable Statute / EPF/ETF</label>
+              <label className="input-label">Applicable Statute / EPF/ETF</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.statutoryDetails?.epfNo || ''} onChange={e => handleStatutoryChange('epfNo', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Tax Identifier (TIN)</label>
+              <label className="input-label">Tax Identifier (TIN)</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.statutoryDetails?.taxId || ''} onChange={e => handleStatutoryChange('taxId', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Work Permit Details</label>
+              <label className="input-label">Work Permit Details</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.statutoryDetails?.workPermit || ''} onChange={e => handleStatutoryChange('workPermit', e.target.value)} />
             </div>
           </div>
@@ -132,11 +132,11 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Basic Salary</label>
+                <label className="input-label">Basic Salary</label>
                 <input type="number" className="w-full p-2 border border-slate-200 rounded-lg" value={data.salaryDetails?.basicSalary || 0} onChange={e => handleSalaryChange('basicSalary', e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-500 mb-1 block">Currency</label>
+                <label className="input-label">Currency</label>
                 <select className="w-full p-2 border border-slate-200 rounded-lg bg-white" value={data.salaryDetails?.currency || 'LKR'} onChange={e => handleSalaryChange('currency', e.target.value)}>
                   <option value="">Select Currency</option>
                   {currencies.map(c => <option key={c.id} value={c.code}>{c.code}</option>)}
@@ -144,7 +144,7 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
               </div>
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Effective Date</label>
+              <label className="input-label">Effective Date</label>
               <input type="date" className="w-full p-2 border border-slate-200 rounded-lg" value={data.salaryDetails?.effectiveDate || ''} onChange={e => handleSalaryChange('effectiveDate', e.target.value)} />
             </div>
           </div>
@@ -155,23 +155,23 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
           <h4 className="font-bold text-slate-700 mb-3 text-sm">Bank Account Details</h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Bank</label>
+              <label className="input-label">Bank</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.bank || ''} onChange={e => handleBankChange('bank', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Branch</label>
+              <label className="input-label">Branch</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.branch || ''} onChange={e => handleBankChange('branch', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Account Name</label>
+              <label className="input-label">Account Name</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.accountName || ''} onChange={e => handleBankChange('accountName', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Account Number</label>
+              <label className="input-label">Account Number</label>
               <input type="text" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.accountNumber || ''} onChange={e => handleBankChange('accountNumber', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Account Type</label>
+              <label className="input-label">Account Type</label>
               <select className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.accountType || ''} onChange={e => handleBankChange('accountType', e.target.value)}>
                 <option value="">Select...</option>
                 <option value="Savings">Savings</option>
@@ -180,21 +180,21 @@ export default function PayrollDetailsTab({ data, update }: { data: any, update:
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block" htmlFor="employee-bank-currency">Bank Currency</label>
+              <label className="input-label" htmlFor="employee-bank-currency">Bank Currency</label>
               <select id="employee-bank-currency" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.currency || 'LKR'} onChange={e => handleBankChange('currency', e.target.value)}>
                 {currencies.map(currency => <option key={currency.id} value={currency.code}>{currency.code} - {currency.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Payment Allocation (%)</label>
+              <label className="input-label">Payment Allocation (%)</label>
               <input type="number" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.paymentAllocation || 100} onChange={e => handleBankChange('paymentAllocation', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Priority</label>
+              <label className="input-label">Priority</label>
               <input type="number" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.priority || 1} onChange={e => handleBankChange('priority', e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 mb-1 block">Effective From</label>
+              <label className="input-label">Effective From</label>
               <input type="date" className="w-full p-2 border border-slate-200 rounded-lg" value={data.bankDetails?.effectiveFrom || ''} onChange={e => handleBankChange('effectiveFrom', e.target.value)} />
             </div>
             <div className="flex items-end pb-2">

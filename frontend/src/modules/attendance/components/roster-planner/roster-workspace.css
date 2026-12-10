@@ -1,6 +1,6 @@
 .roster-workspace { display: grid; gap: 16px; min-width: 0; padding: clamp(14px, 2vw, 28px); padding-bottom: 64px; color: #172554; }
 .roster-workspace-heading, .roster-section-heading, .roster-list-item, .roster-calendar-bar, .roster-preview-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.roster-workspace-heading h2 { display: flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 750; }
+.roster-workspace-heading h2 { display: flex; align-items: center; gap: 9px; font-size: var(--text-section-title); line-height: 26px; font-weight: 700; }
 .roster-workspace-heading h2 svg { color: #316eeb; }
 .roster-workspace-heading p, .roster-hint, .roster-list-item p, .roster-preview-bar p { margin-top: 4px; color: #586a84; font-size: 13px; line-height: 1.5; }
 .roster-workspace-heading button, .roster-form-actions button, .roster-list-actions button { white-space: nowrap; }
@@ -16,7 +16,7 @@
 .roster-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .roster-details-fields, .roster-calendar-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .roster-fields label, .roster-dialog-fields > label { display: grid; min-width: 0; gap: 5px; color: #425673; font-size: 13px; font-weight: 650; }
-.roster-fields .input-field, .roster-dialog .input-field { min-width: 0; padding: 8px 10px; border-radius: 6px; font-weight: 500; }
+.roster-fields .input-field, .roster-dialog .input-field { min-width: 0; padding: 8px 10px; border-radius: var(--radius-control); font-weight: 500; }
 .roster-employee-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 195px; overflow-y: auto; margin-top: 12px; }
 .roster-employee-choice { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px 10px; border: 1px solid #e1e8f5; border-radius: 6px; cursor: pointer; }
 .roster-employee-choice:has(input:checked) { background: #eff6ff; border-color: #91b4f6; }

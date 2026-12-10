@@ -1,7 +1,7 @@
 .verification-workspace { padding: 16px; }
 .verification-workspace > .verification-content { width: 100%; max-width: 1440px; margin: 0 auto; gap: 12px; }
 .verification-toolbar { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.verification-toolbar h1 { font-size: 20px; line-height: 28px; font-weight: 750; color: #0f172a; }
+.verification-toolbar h1 { font-size: var(--text-page-title); line-height: 32px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
 .verification-toolbar p { font-size: 12px; color: #64748b; }
 .verification-candidate { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
 .verification-split { display: grid; flex: 1 1 0%; min-width: 0; min-height: 0; grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr); gap: 16px; }
@@ -35,7 +35,7 @@
   .verification-workspace { padding: 10px; }
   .verification-workspace > .verification-content { gap: 8px; }
   .verification-toolbar { gap: 6px; }
-  .verification-toolbar h1 { font-size: 17px; line-height: 24px; }
+  .verification-toolbar h1 { font-size: 20px; line-height: 28px; }
   .verification-toolbar > div:last-child { width: 100%; gap: 12px; }
   .verification-toolbar select { max-width: 100%; width: 100% !important; }
   .verification-toolbar > div:last-child > div:first-child { flex: 1; min-width: 0; }

@@ -222,7 +222,7 @@ export default function LeaveGroupsConfig() {
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-bold text-slate-800">{editingId ? 'Edit Leave Group' : 'Create Leave Group'}</h3>
           {editingId && (
-            <button onClick={handleCancelEditGroup} className="app-action text-sm font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1">
+            <button onClick={handleCancelEditGroup} className="app-action btn-secondary text-sm font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1">
               <X size={14} /> Cancel
             </button>
           )}

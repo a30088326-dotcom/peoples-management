@@ -69,7 +69,7 @@ export default function RosterGroups() {
     <div className="p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <Users className="text-indigo-600" /> Rosters
           </h2>
           <p className="text-sm text-slate-500 mt-1">Create rosters and assign available shifts</p>
@@ -173,7 +173,7 @@ export default function RosterGroups() {
 
       {modalOpen && <RosterGroupModal group={selectedGroup} onClose={handleModalClose} />}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div role="dialog" aria-modal="true" aria-labelledby="delete-roster-title" aria-describedby="delete-roster-description" className="w-full max-w-lg bg-white rounded-2xl shadow-xl">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
               <h3 id="delete-roster-title" className="text-lg font-bold text-slate-800 flex items-center gap-2"><AlertTriangle size={20} className="text-red-600" /> Delete roster?</h3>
@@ -185,12 +185,12 @@ export default function RosterGroups() {
                 All employee assignments, calendar dates and shift mappings for this roster will be removed. Employees currently using it will need a new roster assigned.
               </div>
               <p><strong>{deleteTarget.employeeCount || 0}</strong> employees currently assigned. Employee profiles, attendance history and shifts in Shift Management will remain.</p>
-              <p className="font-medium text-red-700">This action cannot be undone from this screen.</p>
+              <p className="text-sm text-red-700">This action cannot be undone from this screen.</p>
               {deleteError && <div role="alert" className="text-red-700">{deleteError}</div>}
             </div>
             <div className="p-6 bg-slate-50 rounded-b-2xl flex justify-end gap-3">
-              <button disabled={deleting} onClick={() => setDeleteTarget(null)} className="app-action px-4 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-700 disabled:opacity-50">Cancel</button>
-              <button disabled={deleting} onClick={handleDeleteGroup} className="app-action px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium flex items-center gap-2 disabled:opacity-50">
+              <button disabled={deleting} onClick={() => setDeleteTarget(null)} className="app-action btn-secondary px-4 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-700 disabled:opacity-50">Cancel</button>
+              <button disabled={deleting} onClick={handleDeleteGroup} className="app-action btn-danger px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium flex items-center gap-2 disabled:opacity-50">
                 {deleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}{deleting ? 'Deleting…' : 'Delete roster & assignments'}
               </button>
             </div>

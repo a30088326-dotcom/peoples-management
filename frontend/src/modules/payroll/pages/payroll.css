@@ -1,17 +1,17 @@
 .payroll-workspace { max-width: 1480px; min-width: 0; padding: clamp(16px, 3vw, 34px); padding-bottom: 80px; margin: 0 auto; display: grid; gap: 18px; color: #232e45; }
 .payroll-heading, .payroll-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .payroll-kicker { color: #6651ac; letter-spacing: .12em; font-size: 11px; font-weight: 750; }
-.payroll-heading h1 { font-size: clamp(25px, 3vw, 34px); font-weight: 750; line-height: 1.25; }
+.payroll-heading h1 { font-size: var(--text-page-title); font-weight: 800; line-height: 32px; letter-spacing: -0.02em; }
 .payroll-workspace p { margin: 4px 0 0; color: #526078; font-size: 13px; }
 .payroll-heading label, .payroll-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 650; }
 .payroll-workspace .input-field { min-width: 0; padding: 9px 12px; }
 .payroll-tabs { display: flex; overflow: auto; gap: 6px; padding: 4px; border: 1px solid #e3e5ef; border-radius: 10px; background: #fff; }
-.payroll-tabs button { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; color: #4a5571; border-radius: 6px; padding: 9px 12px; font-size: 13px; font-weight: 650; }
+.payroll-tabs button { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; color: #4a5571; border-radius: var(--radius-control); padding: 9px 12px; font-size: 13px; font-weight: 650; }
 .payroll-tabs button[aria-pressed='true'] { background: #eee9fc; color: #59439c; }
 .payroll-tabs button:focus-visible { outline: 2px solid #2b67dd; outline-offset: -2px; }
 .payroll-tabs button > span { padding: 0 6px; border-radius: 8px; background: #fff1d9; color: #804a12; }
 .payroll-card { min-width: 0; padding: 18px; border: 1px solid #e1e5f0; border-radius: 12px; background: #fff; }
-.payroll-card h2, .payroll-dialog h2 { font-size: 17px; font-weight: 750; }
+.payroll-card h2, .payroll-dialog h2 { font-size: var(--text-section-title); line-height: 26px; font-weight: 700; }
 .payroll-card h3 { font-size: 15px; font-weight: 700; }
 .payroll-stats, .payroll-reports, .payroll-overview-grid { display: grid; gap: 13px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .payroll-reports { grid-template-columns: repeat(3, minmax(0, 1fr)); }

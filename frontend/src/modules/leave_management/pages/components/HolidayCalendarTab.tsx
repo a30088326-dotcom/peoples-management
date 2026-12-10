@@ -235,10 +235,10 @@ export default function HolidayCalendarTab() {
     <div className="relative min-h-[calc(100vh-160px)] pb-24">
       {configLoading ? <p role="status">Loading calendar configuration…</p> : (!groups.length || !dayTypes.length) && <div role="status" className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-900">No holiday calendar is configured. Calendar groups and day types must be configured before loading or saving a calendar. No public holidays have been assumed.<button onClick={fetchInitialData} className="app-action ml-3 underline">Retry configuration</button></div>}
       {/* Top Control Panel */}
-      <div className="bg-white/60 p-6 rounded-[2rem] border border-white/50 backdrop-blur-md shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white/60 p-6 rounded-2xl border border-white/50 backdrop-blur-md shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-end gap-4 min-w-0">
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Year</label>
+            <label className="text-[13px] font-semibold text-slate-700">Year</label>
             <select aria-label="Calendar year" disabled={isLoading}
               value={selectedYear}
               onChange={(e) => { setSelectedYear(Number(e.target.value)); setPaintedDays({}); setLoadedKey(''); }}
@@ -249,7 +249,7 @@ export default function HolidayCalendarTab() {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Calendar Group</label>
+            <label className="text-[13px] font-semibold text-slate-700">Calendar Group</label>
             <select aria-label="Calendar group" disabled={isLoading}
               value={selectedGroup}
               onChange={(e) => { setSelectedGroup(e.target.value); setPaintedDays({}); setLoadedKey(''); }}
@@ -291,7 +291,7 @@ export default function HolidayCalendarTab() {
 
       {/* Single Month Calendar Grid */}
       <div className="flex justify-center w-full">
-        <div className="bg-white/80 backdrop-blur-lg rounded-3xl border border-white/60 shadow-2xl p-8 w-full max-w-4xl min-h-[500px]">
+        <div className="bg-white/80 backdrop-blur-lg rounded-2xl border border-white/60 shadow-2xl p-8 w-full max-w-4xl min-h-[500px]">
           <div className="flex items-center justify-between mb-8">
             <button 
               onClick={() => setCurrentMonthIndex(prev => Math.max(0, prev - 1))}
@@ -407,7 +407,7 @@ export default function HolidayCalendarTab() {
               <button onClick={() => setActionSuccess(null)} className="app-action text-white/70 hover:text-white app-action-icon"><X size={16} /></button>
             </div>
           )}
-          <div className="glass bg-white/70 backdrop-blur-xl border border-white/60 shadow-2xl rounded-2xl px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
+          <div className="glass bg-white/70 backdrop-blur-xl border border-white/60 shadow-sm rounded-2xl px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="hidden sm:flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-blue-600">
                 <FileText size={20} />

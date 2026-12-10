@@ -114,22 +114,22 @@ export default function DynamicFields() {
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Internal Field Name (no spaces)</label>
+                <label className="input-label">Internal Field Name (no spaces)</label>
                 <input required type="text" value={formData.fieldName} onChange={e => setFormData({...formData, fieldName: e.target.value.replace(/\s/g, '_')})} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" placeholder="e.g. custom_shirt_size" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Display Label</label>
+                <label className="input-label">Display Label</label>
                 <input required type="text" value={formData.fieldLabel} onChange={e => setFormData({...formData, fieldLabel: e.target.value})} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" placeholder="e.g. T-Shirt Size" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Field Type</label>
+                  <label className="input-label">Field Type</label>
                   <select required value={formData.fieldType} onChange={e => setFormData({...formData, fieldType: e.target.value})} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     {['Text', 'Number', 'Date', 'Dropdown', 'Radio', 'Checkbox', 'Attachment'].map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Module</label>
+                  <label className="input-label">Module</label>
                   <select required value={formData.applicableModule} onChange={e => setFormData({...formData, applicableModule: e.target.value})} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
                     <option value="Employee Information">Employee Information</option>
                   </select>
@@ -144,7 +144,7 @@ export default function DynamicFields() {
                 </label>
               </div>
               <div className="pt-4 flex justify-end gap-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowModal(false)} className="app-action px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Cancel</button>
+                <button type="button" onClick={() => setShowModal(false)} className="app-action btn-secondary px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Cancel</button>
                 <button type="submit" className="app-action px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Save Field</button>
               </div>
             </form>

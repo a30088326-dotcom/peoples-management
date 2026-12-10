@@ -217,7 +217,7 @@ export default function InviteLanding({ onNavigate, inviteToken }: InviteLanding
             <button
               onClick={handleDecline}
               disabled={actionLoading}
-              className="app-action flex-1 h-11 rounded-lg font-semibold transition-all hover:bg-slate-50 active:scale-[0.98] border border-slate-200"
+              className="app-action btn-secondary flex-1 h-11 rounded-lg font-semibold transition-all hover:bg-slate-50 active:scale-[0.98] border border-slate-200"
               style={{ color: '#64748b' }}
             >
               Decline

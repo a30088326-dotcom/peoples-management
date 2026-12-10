@@ -35,7 +35,7 @@ export default function LeaveManagementHub({ onNavigate }: LeaveManagementHubPro
                 <CalendarDays size={22} />
               </div>
               <div>
-                <h1 className="text-2xl font-black text-slate-800" style={{ letterSpacing: '-0.03em' }}>Leave Management</h1>
+                <h1 className="text-2xl font-black text-slate-800">Leave Management</h1>
                 <p className="text-sm text-slate-400">Configure core leave policies and groups dynamically.</p>
               </div>
             </div>
@@ -86,11 +86,11 @@ export default function LeaveManagementHub({ onNavigate }: LeaveManagementHubPro
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
             >
               <div className="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-slate-100 p-6 flex justify-between items-center z-10">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">Leave Calculation Logic</h2>
+                  <h2 className="text-lg font-bold text-slate-800">Leave Calculation Logic</h2>
                   <p className="text-sm text-slate-400">System rules for automated entitlement generation</p>
                 </div>
                 <button onClick={() => setShowLogicHelp(false)} className="app-action p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors app-action-icon">
